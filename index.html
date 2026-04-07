@@ -3,1371 +3,1040 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ejercicios Clase 2 · María Fernanda</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Ejercicios: Modelo Entidad-Relación</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:        #0d0c14;
-  --bg2:       #13111f;
-  --bg3:       #1b1829;
-  --card:      #171524;
-  --border:    rgba(255,255,255,0.07);
-  --border2:   rgba(210,168,130,0.2);
-  --text:      #e8e0d5;
-  --muted:     #8a7f72;
-  --dim:       #4a4240;
-  --gold:      #d4a853;
-  --gold2:     #f0c97a;
-  --rose:      #c4607a;
-  --rose2:     #e88fa5;
-  --rose-bg:   rgba(196,96,122,0.1);
-  --cream:     #f2ead8;
-  --blue:      #6b85c8;
-  --blue-bg:   rgba(107,133,200,0.1);
-  --green:     #6ab89a;
-  --green-bg:  rgba(106,184,154,0.1);
-  --red:       #d45c5c;
-  --red-bg:    rgba(212,92,92,0.1);
-  --purple:    #9b7fc7;
-  --r:         10px;
-  --r2:        16px;
+  --bg:#0d1117; --surface:#161b22; --s2:#1e2530; --border:#2d3748;
+  --text:#e6edf3; --muted:#7d8590;
+  --g1:#23d160; --g2:#f5a623; --g3:#4a9eff; --g4:#ff5c5c;
+  --accent:#79c0ff; --r:10px;
 }
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;}
+header{position:sticky;top:0;z-index:100;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#4a9eff,#23d160);box-shadow:0 0 12px #4a9eff88;}
+.logo h1{font-size:1rem;font-weight:600;}
+.logo span{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);}
+.hbtns{display:flex;gap:8px;}
+.btn{font-family:'Sora',sans-serif;border:none;border-radius:7px;padding:7px 15px;cursor:pointer;font-size:.8rem;font-weight:600;transition:all .18s;}
+.btn-p{background:var(--accent);color:#0d1117;}.btn-p:hover{background:#a5d8ff;}
+.btn-g{background:var(--s2);color:var(--text);border:1px solid var(--border);}.btn-g:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:5px 11px;font-size:.75rem;}
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;overflow-x:auto;}
+.tab{display:flex;align-items:center;gap:8px;padding:13px 18px;cursor:pointer;border-bottom:2px solid transparent;font-size:.83rem;font-weight:500;color:var(--muted);transition:all .2s;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{border-color:var(--accent);color:var(--accent);}
+.tab .badge{font-family:'Space Mono',monospace;font-size:.62rem;padding:2px 7px;border-radius:20px;font-weight:700;}
+.t1 .badge{background:#15803d33;color:var(--g1);} .t2 .badge{background:#92400e33;color:var(--g2);}
+.t3 .badge{background:#1d4ed833;color:var(--g3);} .t4 .badge{background:#991b1b33;color:var(--g4);}
+.t1.active{border-color:var(--g1);color:var(--g1);} .t2.active{border-color:var(--g2);color:var(--g2);}
+.t3.active{border-color:var(--g3);color:var(--g3);} .t4.active{border-color:var(--g4);color:var(--g4);}
+.main{max-width:920px;margin:0 auto;padding:30px 22px 90px;}
+.lsec{display:none;} .lsec.active{display:block;}
+.lhdr{display:flex;align-items:center;gap:14px;margin-bottom:26px;padding:18px 22px;background:var(--surface);border-radius:var(--r);border:1px solid var(--border);}
+.licon{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.lhdr h2{font-size:1.05rem;font-weight:600;} .lhdr p{font-size:.8rem;color:var(--muted);}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:14px;overflow:hidden;transition:border-color .2s;}
+.card:hover{border-color:#3d4f6a;} .card.answered{border-color:#22c55e55;}
+.card-hdr{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;cursor:pointer;user-select:none;}
+.exnum{font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;margin-top:2px;flex-shrink:0;}
+.l1 .exnum{background:#15803d33;color:var(--g1);} .l2 .exnum{background:#92400e33;color:var(--g2);}
+.l3 .exnum{background:#1d4ed833;color:var(--g3);} .l4 .exnum{background:#991b1b33;color:var(--g4);}
+.exq{font-size:.88rem;font-weight:500;flex:1;}
+.exq em{font-style:normal;color:var(--muted);font-size:.8rem;display:block;margin-top:3px;}
+.chevron{margin-left:auto;color:var(--muted);transition:transform .3s;flex-shrink:0;margin-top:3px;}
+.card.open .chevron{transform:rotate(180deg);}
+.card-body{display:none;padding:0 18px 18px;}
+.card.open .card-body{display:block;}
+.alabel{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:7px;margin-top:14px;}
+textarea.ainput{width:100%;min-height:110px;background:var(--s2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Sora',sans-serif;font-size:.86rem;padding:11px 13px;resize:vertical;outline:none;transition:border-color .2s;line-height:1.6;}
+textarea.ainput:focus{border-color:var(--accent);}
+textarea.ainput::placeholder{color:var(--muted);}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* ===== ER DIAGRAM ===== */
+.dw{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.dtb{display:flex;gap:5px;flex-wrap:wrap;padding:9px 11px;background:var(--bg);border-bottom:1px solid var(--border);align-items:center;}
+.dtool{font-family:'Sora',sans-serif;font-size:.73rem;font-weight:600;padding:5px 11px;border-radius:6px;border:1px solid var(--border);background:var(--s2);color:var(--muted);cursor:pointer;transition:all .15s;}
+.dtool:hover{background:var(--surface);color:var(--text);}
+.dtool.on-select{border-color:var(--accent);color:var(--accent);}
+.dtool.on-entity{background:#4a9eff;border-color:#4a9eff;color:#fff;}
+.dtool.on-attribute{background:#23d160;border-color:#23d160;color:#0d1117;}
+.dtool.on-relation{background:#f5a623;border-color:#f5a623;color:#0d1117;}
+.dtool.on-connect{background:#a855f7;border-color:#a855f7;color:#fff;}
+.dtool.on-label{background:#e879f9;border-color:#e879f9;color:#0d1117;}
+.dtool.dd{color:#ff5c5c;}.dtool.dd:hover{background:#ff5c5c22;border-color:#ff5c5c;}
+.dsep{width:1px;background:var(--border);align-self:stretch;margin:0 3px;}
+.ci{display:none;padding:6px 14px;background:#a855f711;border-top:1px solid #a855f733;font-size:.76rem;color:#c084fc;font-weight:600;}
+.ci.show{display:block;}
+svg.ersvg{display:block;width:100%;height:400px;background:var(--s2);cursor:default;}
+.dhint{padding:6px 12px;background:var(--bg);border-top:1px solid var(--border);font-size:.7rem;color:var(--muted);font-family:'Space Mono',monospace;}
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Crimson Text', serif;
-  font-size: 17px;
-  line-height: 1.75;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-}
+/* ===== RELATIONAL MODEL ===== */
+.rme{border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.rme-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--border);}
+.rme-top h4{font-size:.82rem;font-weight:600;color:var(--g4);}
+.rme-tables{padding:14px;display:flex;flex-wrap:wrap;gap:14px;min-height:100px;background:var(--s2);}
+.rme-empty{color:var(--muted);font-size:.82rem;display:flex;align-items:center;justify-content:center;width:100%;padding:30px;text-align:center;}
+.rm-table{background:var(--surface);border:2px solid var(--border);border-radius:9px;min-width:210px;max-width:270px;flex:0 0 auto;overflow:hidden;}
+.rm-table:hover{border-color:#3d4f6a;}
+.rm-thead{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--border);}
+.rm-tname{background:transparent;border:none;color:var(--g4);font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;flex:1;outline:none;min-width:0;}
+.rm-tname:focus{background:var(--s2);border-radius:3px;padding:0 4px;}
+.rm-tdel{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:2px 5px;border-radius:4px;}
+.rm-tdel:hover{color:#ff5c5c;background:#ff5c5c22;}
+.rm-chdr{display:flex;align-items:center;gap:5px;padding:3px 10px;border-bottom:1px solid #ffffff08;}
+.rm-chdr span{font-size:.6rem;color:var(--muted);font-family:'Space Mono',monospace;}
+.rm-cols{}
+.rm-crow{display:flex;align-items:center;gap:5px;padding:4px 10px;border-bottom:1px solid #ffffff07;transition:background .15s;}
+.rm-crow:hover{background:var(--s2);}
+.flags{display:flex;gap:3px;flex-shrink:0;}
+.fb{background:none;border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:.68rem;padding:2px 5px;color:var(--muted);transition:all .15s;font-family:'Space Mono',monospace;line-height:1;}
+.fb.pk{background:#f5a62333;border-color:#f5a623;color:#f5a623;font-weight:700;}
+.fb.fk{background:#4a9eff33;border-color:#4a9eff;color:#4a9eff;font-weight:700;}
+.col-n{background:transparent;border:none;color:var(--text);font-family:'Space Mono',monospace;font-size:.78rem;flex:1;outline:none;min-width:0;}
+.col-n:focus{background:var(--s2);border-radius:3px;padding:0 3px;}
+.col-t{background:var(--s2);border:1px solid var(--border);border-radius:4px;color:var(--muted);font-size:.65rem;padding:2px 3px;outline:none;font-family:'Space Mono',monospace;max-width:64px;}
+.col-d{background:none;border:none;color:transparent;cursor:pointer;font-size:.78rem;padding:1px 4px;border-radius:3px;}
+.rm-crow:hover .col-d{color:var(--muted);}
+.col-d:hover{color:#ff5c5c !important;background:#ff5c5c22;}
+.rm-addcol{display:flex;align-items:center;justify-content:center;padding:6px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.75rem;width:100%;transition:color .15s;border-top:1px solid #ffffff07;}
+.rm-addcol:hover{color:var(--accent);}
+.rme-rels{border-top:1px solid var(--border);background:var(--bg);padding:12px 14px;}
+.rme-rels-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;}
+.rel-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.rsel{background:var(--s2);border:1px solid var(--border);border-radius:5px;color:var(--text);font-size:.73rem;padding:4px 6px;outline:none;font-family:'Space Mono',monospace;max-width:110px;}
+.rarrow{color:var(--g2);font-weight:700;font-size:.95rem;font-family:'Space Mono',monospace;}
+.rcard{font-size:.72rem;font-weight:700;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:4px;border:1px solid var(--g2);color:var(--g2);background:#f5a62322;}
 
-/* ── Background atmosphere ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(196,96,122,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(107,133,200,0.07) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 60% at 50% 50%, rgba(212,168,83,0.04) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* PROGRESS */
+.prog{position:fixed;bottom:0;left:0;right:0;background:rgba(13,17,23,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:10px 22px;display:flex;align-items:center;gap:14px;z-index:100;}
+.plbl{font-size:.78rem;color:var(--muted);white-space:nowrap;}
+.ptrack{flex:1;height:5px;background:var(--s2);border-radius:3px;overflow:hidden;}
+.pfill{height:100%;background:linear-gradient(90deg,var(--g1),#4a9eff);border-radius:3px;transition:width .4s ease;}
 
-/* Decorative stars */
-body::after {
-  content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦';
-  position: fixed;
-  top: 22px;
-  left: 0; right: 0;
-  text-align: center;
-  font-size: 10px;
-  letter-spacing: 8px;
-  color: rgba(212,168,83,0.15);
-  pointer-events: none;
-  z-index: 0;
-}
+/* MODAL */
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:200;justify-content:center;align-items:flex-start;padding:28px 18px;overflow-y:auto;}
+.mov.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;width:100%;max-width:720px;padding:28px;}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;}
+.mhdr h2{font-size:1.05rem;font-weight:600;}
+.mcls{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:3px 7px;border-radius:5px;}
+.mcls:hover{background:var(--s2);color:var(--text);}
+.ri{border:1px solid var(--border);border-radius:7px;margin-bottom:9px;}
+.riq{background:var(--s2);padding:9px 13px;font-size:.8rem;font-weight:600;border-bottom:1px solid var(--border);}
+.ria{padding:9px 13px;font-size:.83rem;white-space:pre-wrap;color:var(--muted);}
+.ria.empty{color:#ff5c5c;font-style:italic;}
+.mftr{display:flex;gap:9px;justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--border);}
+.rlb{display:inline-block;font-size:.68rem;font-weight:700;font-family:'Space Mono',monospace;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin:12px 0 8px;}
 
-.shell {
-  position: relative;
-  z-index: 1;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0 24px 100px;
-}
-
-/* ═══════════════════════════════
-   HEADER
-═══════════════════════════════ */
-header {
-  text-align: center;
-  padding: 72px 0 48px;
-  position: relative;
-}
-
-.header-ornament {
-  font-size: 11px;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  color: var(--gold);
-  opacity: 0.7;
-  margin-bottom: 20px;
-  display: block;
-}
-
-.header-ornament::before,
-.header-ornament::after {
-  content: '✦';
-  margin: 0 10px;
-  opacity: 0.6;
-}
-
-header h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 7vw, 72px);
-  font-weight: 900;
-  line-height: 1.05;
-  color: var(--cream);
-  margin-bottom: 6px;
-  text-shadow: 0 2px 40px rgba(196,96,122,0.2);
-}
-
-header h1 em {
-  color: var(--rose2);
-  font-style: italic;
-}
-
-.header-subtitle {
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  font-style: italic;
-  color: var(--muted);
-  margin-top: 16px;
-  margin-bottom: 28px;
-}
-
-.header-divider {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: center;
-  margin: 28px 0;
-}
-.header-divider::before,
-.header-divider::after {
-  content: '';
-  height: 1px;
-  width: 80px;
-  background: linear-gradient(to right, transparent, rgba(212,168,83,0.4));
-}
-.header-divider::after {
-  background: linear-gradient(to left, transparent, rgba(212,168,83,0.4));
-}
-.header-divider span {
-  color: var(--gold);
-  font-size: 18px;
-}
-
-.topic-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 8px;
-}
-.topic-chip {
-  font-family: 'Crimson Text', serif;
-  font-size: 13px;
-  font-style: italic;
-  padding: 5px 16px;
-  border-radius: 30px;
-  border: 1px solid rgba(212,168,83,0.25);
-  color: var(--gold);
-  background: rgba(212,168,83,0.05);
-}
-
-/* ═══════════════════════════════
-   EXERCISES
-═══════════════════════════════ */
-.exercises { margin-top: 56px; }
-
-.exercise {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--r2);
-  padding: 32px 36px;
-  margin-bottom: 28px;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  animation: fadeUp 0.5s ease both;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.exercise:nth-child(1)  { animation-delay: 0.05s; }
-.exercise:nth-child(2)  { animation-delay: 0.10s; }
-.exercise:nth-child(3)  { animation-delay: 0.15s; }
-.exercise:nth-child(4)  { animation-delay: 0.20s; }
-.exercise:nth-child(5)  { animation-delay: 0.25s; }
-.exercise:nth-child(6)  { animation-delay: 0.30s; }
-.exercise:nth-child(7)  { animation-delay: 0.35s; }
-.exercise:nth-child(8)  { animation-delay: 0.40s; }
-.exercise:nth-child(9)  { animation-delay: 0.45s; }
-.exercise:nth-child(10) { animation-delay: 0.50s; }
-
-.exercise:hover {
-  border-color: rgba(212,168,83,0.2);
-  box-shadow: 0 4px 40px rgba(196,96,122,0.07);
-}
-
-/* decorative corner */
-.exercise::before {
-  content: '';
-  position: absolute;
-  top: 0; right: 0;
-  width: 80px; height: 80px;
-  background: radial-gradient(circle at top right, rgba(212,168,83,0.06), transparent 70%);
-  pointer-events: none;
-}
-
-.ex-number {
-  position: absolute;
-  top: 28px; right: 32px;
-  font-family: 'Playfair Display', serif;
-  font-size: 52px;
-  font-weight: 900;
-  color: rgba(212,168,83,0.07);
-  line-height: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.ex-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'Crimson Text', serif;
-  font-size: 12px;
-  font-style: italic;
-  letter-spacing: 0.06em;
-  color: var(--rose2);
-  background: var(--rose-bg);
-  border: 1px solid rgba(196,96,122,0.2);
-  padding: 3px 12px;
-  border-radius: 20px;
-  margin-bottom: 12px;
-}
-
-.ex-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--cream);
-  margin-bottom: 6px;
-  line-height: 1.25;
-}
-
-.ex-context {
-  font-size: 15px;
-  color: var(--muted);
-  font-style: italic;
-  margin-bottom: 18px;
-  padding: 10px 16px;
-  border-left: 2px solid rgba(212,168,83,0.2);
-  background: rgba(212,168,83,0.02);
-  border-radius: 0 var(--r) var(--r) 0;
-}
-
-.ex-prompt {
-  font-size: 16px;
-  color: var(--text);
-  margin-bottom: 18px;
-  line-height: 1.7;
-}
-
-/* ── Code blocks ── */
-.code-block {
-  background: #0a0912;
-  border: 1px solid rgba(107,133,200,0.2);
-  border-radius: var(--r);
-  padding: 18px 22px;
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  line-height: 1.9;
-  overflow-x: auto;
-  margin: 14px 0;
-  position: relative;
-}
-
-.code-block::before {
-  content: 'SQL';
-  position: absolute;
-  top: 10px; right: 14px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: rgba(107,133,200,0.4);
-  font-family: 'DM Mono', monospace;
-}
-
-.kw  { color: #e88fa5; font-weight: 500; }
-.type{ color: var(--blue); }
-.str { color: var(--gold2); }
-.cmt { color: #4a4560; font-style: italic; }
-.pk  { color: var(--gold); }
-.fk  { color: var(--purple); }
-.err { color: var(--red); text-decoration: underline wavy var(--red); }
-.num { color: #e8a97a; }
-
-/* ── Answer options ── */
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.opt {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  cursor: pointer;
-  transition: all 0.2s;
-  font-size: 15px;
-  color: var(--text);
-  background: var(--bg3);
-  user-select: none;
-}
-
-.opt:hover {
-  border-color: rgba(212,168,83,0.3);
-  background: rgba(212,168,83,0.04);
-}
-
-.opt.correct {
-  border-color: var(--green);
-  background: var(--green-bg);
-  color: var(--green);
-}
-
-.opt.wrong {
-  border-color: var(--red);
-  background: var(--red-bg);
-  color: var(--red);
-}
-
-.opt-letter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid var(--border2);
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  font-weight: 700;
-  flex-shrink: 0;
-  transition: all 0.2s;
-  color: var(--gold);
-}
-
-.opt.correct .opt-letter { background: var(--green); border-color: var(--green); color: #fff; }
-.opt.wrong   .opt-letter { background: var(--red);   border-color: var(--red);   color: #fff; }
-
-/* ── Feedback ── */
-.feedback {
-  display: none;
-  margin-top: 12px;
-  padding: 12px 16px;
-  border-radius: var(--r);
-  font-size: 14px;
-  font-style: italic;
-  line-height: 1.6;
-}
-.feedback.show { display: flex; gap: 10px; }
-.feedback.ok  { background: var(--green-bg); border: 1px solid rgba(106,184,154,0.2); color: #9de0c4; }
-.feedback.err { background: var(--red-bg);   border: 1px solid rgba(212,92,92,0.2);   color: #f0a0a0; }
-
-/* ── Reveal button ── */
-.btn-reveal {
-  margin-top: 14px;
-  display: none;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  font-style: italic;
-  padding: 8px 22px;
-  border-radius: 30px;
-  border: 1px solid rgba(212,168,83,0.3);
-  background: rgba(212,168,83,0.06);
-  color: var(--gold);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-reveal:hover {
-  background: rgba(212,168,83,0.12);
-  border-color: rgba(212,168,83,0.5);
-}
-.btn-reveal.visible { display: inline-flex; align-items: center; gap: 8px; }
-
-/* ── Fill-in-the-blank ── */
-.fill-wrap {
-  margin: 14px 0;
-}
-
-.fill-wrap p {
-  font-size: 15px;
-  line-height: 2.2;
-  color: var(--text);
-}
-
-input.blank {
-  display: inline-block;
-  background: rgba(107,133,200,0.08);
-  border: none;
-  border-bottom: 2px solid rgba(212,168,83,0.35);
-  color: var(--gold2);
-  font-family: 'DM Mono', monospace;
-  font-size: 14px;
-  padding: 2px 8px;
-  width: 140px;
-  outline: none;
-  transition: border-color 0.2s;
-  border-radius: 4px 4px 0 0;
-  vertical-align: middle;
-  text-align: center;
-}
-input.blank:focus {
-  border-bottom-color: var(--gold);
-  background: rgba(212,168,83,0.08);
-}
-input.blank.correct {
-  border-bottom-color: var(--green);
-  background: var(--green-bg);
-  color: var(--green);
-}
-input.blank.wrong {
-  border-bottom-color: var(--red);
-  background: var(--red-bg);
-  color: var(--red);
-}
-
-.btn-check {
-  margin-top: 14px;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  font-style: italic;
-  padding: 9px 24px;
-  border-radius: 30px;
-  border: 1px solid rgba(196,96,122,0.3);
-  background: rgba(196,96,122,0.07);
-  color: var(--rose2);
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.btn-check:hover {
-  background: rgba(196,96,122,0.14);
-  border-color: rgba(196,96,122,0.5);
-}
-
-/* ── Table demo ── */
-.table-demo {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin: 14px 0;
-  font-family: 'DM Mono', monospace;
-}
-.table-demo th {
-  background: rgba(212,168,83,0.08);
-  color: var(--gold);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 8px 14px;
-  text-align: left;
-  border-bottom: 1px solid rgba(212,168,83,0.2);
-}
-.table-demo td {
-  padding: 7px 14px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-  font-size: 13px;
-}
-.table-demo tr:last-child td { border-bottom: none; }
-.table-demo tr:hover td { background: rgba(255,255,255,0.01); }
-td.pk-val { color: var(--gold); }
-td.fk-val { color: var(--purple); }
-
-/* ── Textarea ── */
-textarea.sql-input {
-  width: 100%;
-  background: #0a0912;
-  border: 1px solid rgba(107,133,200,0.25);
-  border-radius: var(--r);
-  color: var(--gold2);
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  line-height: 1.8;
-  padding: 16px 18px;
-  resize: vertical;
-  outline: none;
-  transition: border-color 0.2s;
-  min-height: 120px;
-}
-textarea.sql-input:focus {
-  border-color: rgba(212,168,83,0.4);
-}
-
-.answer-reveal {
-  display: none;
-  margin-top: 14px;
-  background: rgba(106,184,154,0.06);
-  border: 1px solid rgba(106,184,154,0.2);
-  border-radius: var(--r);
-  padding: 14px 18px;
-}
-.answer-reveal.show { display: block; }
-.answer-reveal .label {
-  font-size: 11px;
-  font-style: italic;
-  letter-spacing: 0.08em;
-  color: var(--green);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.answer-reveal .label::before {
-  content: '✦';
-  font-size: 8px;
-}
-
-/* ── True/False ── */
-.tf-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 8px;
-}
-@media (max-width: 500px) { .tf-grid { grid-template-columns: 1fr; } }
-
-.tf-item {
-  padding: 14px 16px;
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.5;
-}
-
-.tf-btns {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.tf-btn {
-  flex: 1;
-  padding: 6px;
-  border-radius: var(--r);
-  border: 1px solid var(--border2);
-  background: transparent;
-  color: var(--muted);
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  font-style: italic;
-  cursor: pointer;
-  transition: all 0.18s;
-}
-.tf-btn:hover { border-color: var(--gold); color: var(--gold); }
-.tf-btn.sel-true  { background: var(--green-bg); border-color: var(--green); color: var(--green); }
-.tf-btn.sel-false { background: var(--red-bg);   border-color: var(--red);   color: var(--red);   }
-.tf-btn.wrong     { background: var(--red-bg);   border-color: var(--red);   color: var(--red);   }
-
-/* ── Match exercise ── */
-.match-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-top: 12px;
-}
-@media (max-width: 520px) { .match-grid { grid-template-columns: 1fr; } }
-
-.match-left, .match-right {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.match-term {
-  padding: 10px 14px;
-  background: rgba(107,133,200,0.08);
-  border: 1px solid rgba(107,133,200,0.2);
-  border-radius: var(--r);
-  font-size: 14px;
-  font-family: 'DM Mono', monospace;
-  color: var(--blue);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.match-term .num-badge {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  color: var(--gold);
-  font-size: 12px;
-  min-width: 18px;
-}
-
-.match-def {
-  padding: 10px 14px;
-  background: rgba(196,96,122,0.06);
-  border: 1px solid rgba(196,96,122,0.15);
-  border-radius: var(--r);
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-select.match-select {
-  background: rgba(212,168,83,0.07);
-  border: 1px solid rgba(212,168,83,0.25);
-  border-radius: 6px;
-  color: var(--gold);
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  padding: 4px 8px;
-  margin-top: 6px;
-  cursor: pointer;
-  outline: none;
-}
-select.match-select option { background: var(--bg); }
-
-/* ── Score card ── */
-.score-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 8px 0 0;
-}
-.score-pip {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: background 0.3s;
-  flex-shrink: 0;
-}
-.score-pip.done { background: var(--gold); box-shadow: 0 0 6px rgba(212,168,83,0.4); }
-
-/* ── Footer ── */
-footer {
-  text-align: center;
-  padding: 48px 0 24px;
-  border-top: 1px solid var(--border);
-  margin-top: 56px;
-}
-
-footer .quote {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-style: italic;
-  color: var(--rose2);
-  margin-bottom: 8px;
-  line-height: 1.4;
-}
-footer .quote-attr {
-  font-size: 13px;
-  color: var(--muted);
-  font-style: italic;
-}
-footer .closing {
-  margin-top: 24px;
-  font-size: 13px;
-  color: var(--dim);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-/* ── Progress tracker ── */
-.progress-wrap {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: rgba(13,12,20,0.9);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(212,168,83,0.2);
-  border-radius: 14px;
-  padding: 14px 18px;
-  z-index: 999;
-  min-width: 160px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-}
-.progress-wrap .pw-title {
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-style: italic;
-  margin-bottom: 8px;
-}
-.progress-pips {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-.pip {
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid var(--border2);
-  transition: all 0.3s;
-}
-.pip.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  box-shadow: 0 0 8px rgba(212,168,83,0.5);
-}
-.pw-score {
-  margin-top: 8px;
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  color: var(--gold);
-  font-style: italic;
-}
+/* Floating label editor */
+#lei{position:fixed;z-index:9999;border:2px solid var(--accent);background:#1a2233;color:var(--text);font-family:'Space Mono',monospace;font-size:13px;padding:6px 10px;border-radius:7px;outline:none;min-width:130px;max-width:200px;display:none;box-shadow:0 4px 20px rgba(0,0,0,.7);text-align:center;}
+#lei:focus{border-color:#79c0ff;box-shadow:0 0 0 3px #79c0ff33, 0 4px 20px rgba(0,0,0,.7);}
 </style>
 </head>
 <body>
 
-<div class="shell">
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <div><h1>Modelo Entidad-Relación</h1><span>Base de Datos · Ejercicios</span></div>
+  </div>
+  <div class="hbtns">
+    <button class="btn btn-g" onclick="openReport()">📋 Reporte</button>
+    <button class="btn btn-p" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</header>
 
-  <!-- ═══════════ HEADER ═══════════ -->
-  <header>
-    <span class="header-ornament">Clase 2 · Base de Datos</span>
-    <h1>Relaciones, FK<br>& <em>tu primer SQL</em></h1>
-    <p class="header-subtitle">10 ejercicios para María Fernanda</p>
-
-    <div class="header-divider"><span>🌹</span></div>
-
-    <div class="topic-chips">
-      <span class="topic-chip">Tipos de relación</span>
-      <span class="topic-chip">Foreign Key</span>
-      <span class="topic-chip">CREATE TABLE</span>
-      <span class="topic-chip">INSERT INTO</span>
-      <span class="topic-chip">SELECT</span>
-    </div>
-  </header>
-
-  <!-- ═══════════ EXERCISES ═══════════ -->
-  <div class="exercises">
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 1: Tipos de relación (opción múltiple) -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex1">
-      <div class="ex-number">01</div>
-      <div class="ex-tag">🎵 Relaciones entre tablas</div>
-      <h2 class="ex-title">¿Qué tipo de relación es?</h2>
-      <div class="ex-context">
-        Imagina que estás construyendo la base de datos del catálogo de Lana Del Rey.
-        Tienes una tabla <strong>ALBUM</strong> y una tabla <strong>CANCION</strong>.
-        Un álbum tiene muchas canciones, pero cada canción pertenece a un solo álbum.
-      </div>
-      <p class="ex-prompt">¿Qué tipo de relación existe entre <strong>ALBUM</strong> y <strong>CANCION</strong>?</p>
-      <div class="options" id="ex1-opts">
-        <div class="opt" onclick="checkOpt(this,'ex1',false)"><span class="opt-letter">A</span> 1:1 — Uno a uno</div>
-        <div class="opt" onclick="checkOpt(this,'ex1',true)"><span class="opt-letter">B</span> 1:N — Uno a muchos</div>
-        <div class="opt" onclick="checkOpt(this,'ex1',false)"><span class="opt-letter">C</span> N:M — Muchos a muchos</div>
-      </div>
-      <div class="feedback" id="ex1-fb"></div>
-      <button class="btn-reveal" id="ex1-btn" onclick="nextQuestion('ex1')">Siguiente ejercicio →</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 2: Tipos de relación 2 -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex2">
-      <div class="ex-number">02</div>
-      <div class="ex-tag">🌊 Relaciones entre tablas</div>
-      <h2 class="ex-title">Playlists y canciones</h2>
-      <div class="ex-context">
-        Lana Del Rey tiene fanáticas que arman playlists. Una playlist puede tener muchas canciones, y una canción puede estar en muchas playlists diferentes.
-      </div>
-      <p class="ex-prompt">¿Qué tipo de relación hay entre <strong>PLAYLIST</strong> y <strong>CANCION</strong>?</p>
-      <div class="options" id="ex2-opts">
-        <div class="opt" onclick="checkOpt(this,'ex2',false)"><span class="opt-letter">A</span> 1:1 — Una playlist tiene exactamente una canción</div>
-        <div class="opt" onclick="checkOpt(this,'ex2',false)"><span class="opt-letter">B</span> 1:N — Una playlist tiene muchas canciones, cada canción en una sola playlist</div>
-        <div class="opt" onclick="checkOpt(this,'ex2',true)"><span class="opt-letter">C</span> N:M — Muchos a muchos. Necesita tabla intermedia</div>
-      </div>
-      <div class="feedback" id="ex2-fb"></div>
-      <button class="btn-reveal" id="ex2-btn" onclick="nextQuestion('ex2')">Siguiente ejercicio →</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 3: ¿Dónde va la FK? -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex3">
-      <div class="ex-number">03</div>
-      <div class="ex-tag">🔗 Foreign Key</div>
-      <h2 class="ex-title">¿En qué tabla va la llave foránea?</h2>
-      <div class="ex-context">
-        Relación: un <strong>ARTISTA</strong> tiene muchos <strong>ALBUM</strong>s. Cada álbum pertenece a un solo artista.
-      </div>
-      <p class="ex-prompt">¿En cuál de las dos tablas debe ir el campo <code style="color:var(--purple); font-family:'DM Mono',monospace; font-size:14px;">id_artista</code> como Foreign Key?</p>
-      <div class="options" id="ex3-opts">
-        <div class="opt" onclick="checkOpt(this,'ex3',false)"><span class="opt-letter">A</span> En la tabla ARTISTA — porque el artista "tiene" los álbumes</div>
-        <div class="opt" onclick="checkOpt(this,'ex3',true)"><span class="opt-letter">B</span> En la tabla ALBUM — porque la FK siempre va en el lado del "muchos"</div>
-        <div class="opt" onclick="checkOpt(this,'ex3',false)"><span class="opt-letter">C</span> En las dos tablas, para que la relación sea bidireccional</div>
-      </div>
-      <div class="feedback" id="ex3-fb"></div>
-      <button class="btn-reveal" id="ex3-btn" onclick="nextQuestion('ex3')">Siguiente ejercicio →</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 4: Verdadero o falso -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex4">
-      <div class="ex-number">04</div>
-      <div class="ex-tag">💿 Verdadero o Falso</div>
-      <h2 class="ex-title">¿Verdadero o Falso?</h2>
-      <p class="ex-prompt">Responde cada afirmación sobre lo que aprendiste hoy:</p>
-
-      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
-
-        <div class="tf-item" id="tf1">
-          <p>"La Primary Key puede repetirse entre distintos registros de la misma tabla."</p>
-          <div class="tf-btns">
-            <button class="tf-btn" onclick="checkTF(this,'tf1',false,'tf')">Verdadero</button>
-            <button class="tf-btn" onclick="checkTF(this,'tf1',true,'tf')">Falso ✓</button>
-          </div>
-          <div class="feedback" id="tf1-fb"></div>
-        </div>
-
-        <div class="tf-item" id="tf2">
-          <p>"Una Foreign Key es un campo que referencia la Primary Key de otra tabla."</p>
-          <div class="tf-btns">
-            <button class="tf-btn" onclick="checkTF(this,'tf2',true,'tf')">Verdadero ✓</button>
-            <button class="tf-btn" onclick="checkTF(this,'tf2',false,'tf')">Falso</button>
-          </div>
-          <div class="feedback" id="tf2-fb"></div>
-        </div>
-
-        <div class="tf-item" id="tf3">
-          <p>"En una relación N:M se necesita una tabla intermedia."</p>
-          <div class="tf-btns">
-            <button class="tf-btn" onclick="checkTF(this,'tf3',true,'tf')">Verdadero ✓</button>
-            <button class="tf-btn" onclick="checkTF(this,'tf3',false,'tf')">Falso</button>
-          </div>
-          <div class="feedback" id="tf3-fb"></div>
-        </div>
-
-        <div class="tf-item" id="tf4">
-          <p>"CREATE TABLE sirve para insertar datos en una tabla que ya existe."</p>
-          <div class="tf-btns">
-            <button class="tf-btn" onclick="checkTF(this,'tf4',false,'tf')">Verdadero</button>
-            <button class="tf-btn" onclick="checkTF(this,'tf4',true,'tf')">Falso ✓</button>
-          </div>
-          <div class="feedback" id="tf4-fb"></div>
-        </div>
-
-      </div>
-      <button class="btn-check" id="ex4-btn" onclick="markDone('ex4')" style="margin-top:18px;">✦ Marcar como completado</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 5: Encuentra el error -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex5">
-      <div class="ex-number">05</div>
-      <div class="ex-tag">🔍 Encuentra el error</div>
-      <h2 class="ex-title">Hay un error en este SQL</h2>
-      <div class="ex-context">
-        Alguien intentó crear la tabla de álbumes de Lana Del Rey, pero cometió un error.
-        Encuentra qué está mal.
-      </div>
-
-      <div class="code-block">
-<span class="kw">CREATE</span> <span class="kw">TABLE</span> ALBUM (<br>
-&nbsp;&nbsp;id_album &nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span> <span class="pk">PRIMARY KEY</span>,<br>
-&nbsp;&nbsp;titulo &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <span class="kw">NOT NULL</span>,<br>
-&nbsp;&nbsp;año &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span>,<br>
-&nbsp;&nbsp;id_artista <span class="err">TEXT</span> <span class="kw">REFERENCES</span> ARTISTA(id_artista)<br>
-)<span class="err">;</span><br>
-<br>
-<span class="kw">INSERT INTO</span> ALBUM <span class="err">ALBUM</span> (titulo, año, id_artista)<br>
-<span class="kw">VALUES</span> (<span class="str">'Born to Die'</span>, <span class="num">2012</span>, <span class="num">1</span>);
-      </div>
-
-      <p class="ex-prompt">¿Cuál es el error principal en el INSERT?</p>
-      <div class="options" id="ex5-opts">
-        <div class="opt" onclick="checkOpt(this,'ex5',false)"><span class="opt-letter">A</span> El tipo de dato de <code style="font-family:'DM Mono',monospace">id_artista</code> debería ser INTEGER, no TEXT</div>
-        <div class="opt" onclick="checkOpt(this,'ex5',true)"><span class="opt-letter">B</span> El INSERT tiene escrito "ALBUM" dos veces — la sintaxis correcta es: INSERT INTO ALBUM (columnas)</div>
-        <div class="opt" onclick="checkOpt(this,'ex5',false)"><span class="opt-letter">C</span> El año 2012 debería ir entre comillas como texto</div>
-      </div>
-      <div class="feedback" id="ex5-fb"></div>
-      <button class="btn-reveal" id="ex5-btn" onclick="nextQuestion('ex5')">Siguiente ejercicio →</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 6: Completa el CREATE TABLE -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex6">
-      <div class="ex-number">06</div>
-      <div class="ex-tag">✍️ Completa el código</div>
-      <h2 class="ex-title">Llena los espacios en blanco</h2>
-      <div class="ex-context">
-        Completa el CREATE TABLE para la tabla CANCION de la discografía de Lana Del Rey.
-        Cada canción pertenece a un álbum.
-      </div>
-
-      <div class="fill-wrap">
-        <div class="code-block" style="line-height: 2.4;">
-          <span class="kw">CREATE</span> <span class="kw">TABLE</span> CANCION (<br>
-          &nbsp;&nbsp;id_cancion &nbsp;<input class="blank" id="b1" placeholder="tipo"> <span class="pk">PRIMARY KEY</span>,<br>
-          &nbsp;&nbsp;titulo &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <input class="blank" id="b2" placeholder="restricción">,<br>
-          &nbsp;&nbsp;duracion &nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span>,<br>
-          &nbsp;&nbsp;id_album &nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span> <input class="blank" id="b3" placeholder="palabra clave"> ALBUM(id_album)<br>
-          );
-        </div>
-      </div>
-      <button class="btn-check" onclick="checkBlanks()">✦ Verificar respuestas</button>
-      <div class="feedback" id="ex6-fb"></div>
-      <div class="answer-reveal" id="ex6-ans">
-        <div class="label">Respuesta correcta</div>
-        <div class="code-block" style="margin:0;">
-          <span class="kw">CREATE</span> <span class="kw">TABLE</span> CANCION (<br>
-          &nbsp;&nbsp;id_cancion &nbsp;<span class="type">INTEGER</span> <span class="pk">PRIMARY KEY</span>,<br>
-          &nbsp;&nbsp;titulo &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <span class="kw">NOT NULL</span>,<br>
-          &nbsp;&nbsp;duracion &nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span>,<br>
-          &nbsp;&nbsp;id_album &nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span> <span class="kw">REFERENCES</span> ALBUM(id_album)<br>
-          );
-        </div>
-      </div>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 7: Escribe el INSERT INTO -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex7">
-      <div class="ex-number">07</div>
-      <div class="ex-tag">🎤 Escribe el SQL</div>
-      <h2 class="ex-title">Inserta estas canciones</h2>
-      <div class="ex-context">
-        Dada la siguiente tabla vacía, escribe los INSERT INTO para agregar estas tres canciones de Lana Del Rey.
-      </div>
-
-      <table class="table-demo" style="margin-bottom: 18px;">
-        <thead>
-          <tr>
-            <th>id_cancion</th>
-            <th>titulo</th>
-            <th>duracion</th>
-            <th>id_album</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="pk-val">1</td>
-            <td>Summertime Sadness</td>
-            <td>265</td>
-            <td class="fk-val">1</td>
-          </tr>
-          <tr>
-            <td class="pk-val">2</td>
-            <td>Video Games</td>
-            <td>280</td>
-            <td class="fk-val">1</td>
-          </tr>
-          <tr>
-            <td class="pk-val">3</td>
-            <td>Young and Beautiful</td>
-            <td>241</td>
-            <td class="fk-val">2</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <textarea class="sql-input" id="ex7-input" placeholder="Escribe tus INSERT INTO aquí...&#10;&#10;INSERT INTO CANCION (id_cancion, titulo, duracion, id_album)&#10;VALUES (...);" rows="7"></textarea>
-
-      <button class="btn-reveal visible" id="ex7-btn" onclick="showAnswer('ex7')">✦ Ver respuesta</button>
-      <div class="answer-reveal" id="ex7-ans">
-        <div class="label">Respuesta esperada</div>
-        <div class="code-block" style="margin:0;">
-<span class="kw">INSERT INTO</span> CANCION (id_cancion, titulo, duracion, id_album)<br>
-<span class="kw">VALUES</span> (<span class="num">1</span>, <span class="str">'Summertime Sadness'</span>, <span class="num">265</span>, <span class="num">1</span>);<br><br>
-<span class="kw">INSERT INTO</span> CANCION (id_cancion, titulo, duracion, id_album)<br>
-<span class="kw">VALUES</span> (<span class="num">2</span>, <span class="str">'Video Games'</span>, <span class="num">280</span>, <span class="num">1</span>);<br><br>
-<span class="kw">INSERT INTO</span> CANCION (id_cancion, titulo, duracion, id_album)<br>
-<span class="kw">VALUES</span> (<span class="num">3</span>, <span class="str">'Young and Beautiful'</span>, <span class="num">241</span>, <span class="num">2</span>);
-        </div>
-      </div>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 8: Relaciona conceptos -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex8">
-      <div class="ex-number">08</div>
-      <div class="ex-tag">💫 Relaciona conceptos</div>
-      <h2 class="ex-title">Une cada término con su definición</h2>
-      <p class="ex-prompt">Para cada concepto de la columna izquierda, elige la definición correcta:</p>
-
-      <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 14px;" id="match-container">
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;">
-          <div class="match-term"><span class="num-badge">1</span> PRIMARY KEY</div>
-          <div>
-            <select class="match-select" id="m1" onchange="checkMatch(this,'m1','A')">
-              <option value="">— elige —</option>
-              <option value="A">Campo único que identifica cada fila de forma irrepetible</option>
-              <option value="B">Instrucción para meter datos en una tabla</option>
-              <option value="C">Campo que apunta a la PK de otra tabla</option>
-              <option value="D">Instrucción para crear la estructura de una tabla</option>
-              <option value="E">Relación donde ningún lado puede tener más de un elemento</option>
-            </select>
-            <div class="feedback" id="m1-fb" style="margin-top:6px;"></div>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;">
-          <div class="match-term"><span class="num-badge">2</span> FOREIGN KEY</div>
-          <div>
-            <select class="match-select" id="m2" onchange="checkMatch(this,'m2','C')">
-              <option value="">— elige —</option>
-              <option value="A">Campo único que identifica cada fila de forma irrepetible</option>
-              <option value="B">Instrucción para meter datos en una tabla</option>
-              <option value="C">Campo que apunta a la PK de otra tabla</option>
-              <option value="D">Instrucción para crear la estructura de una tabla</option>
-              <option value="E">Relación donde ningún lado puede tener más de un elemento</option>
-            </select>
-            <div class="feedback" id="m2-fb" style="margin-top:6px;"></div>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;">
-          <div class="match-term"><span class="num-badge">3</span> CREATE TABLE</div>
-          <div>
-            <select class="match-select" id="m3" onchange="checkMatch(this,'m3','D')">
-              <option value="">— elige —</option>
-              <option value="A">Campo único que identifica cada fila de forma irrepetible</option>
-              <option value="B">Instrucción para meter datos en una tabla</option>
-              <option value="C">Campo que apunta a la PK de otra tabla</option>
-              <option value="D">Instrucción para crear la estructura de una tabla</option>
-              <option value="E">Relación donde ningún lado puede tener más de un elemento</option>
-            </select>
-            <div class="feedback" id="m3-fb" style="margin-top:6px;"></div>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;">
-          <div class="match-term"><span class="num-badge">4</span> INSERT INTO</div>
-          <div>
-            <select class="match-select" id="m4" onchange="checkMatch(this,'m4','B')">
-              <option value="">— elige —</option>
-              <option value="A">Campo único que identifica cada fila de forma irrepetible</option>
-              <option value="B">Instrucción para meter datos en una tabla</option>
-              <option value="C">Campo que apunta a la PK de otra tabla</option>
-              <option value="D">Instrucción para crear la estructura de una tabla</option>
-              <option value="E">Relación donde ningún lado puede tener más de un elemento</option>
-            </select>
-            <div class="feedback" id="m4-fb" style="margin-top:6px;"></div>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: start;">
-          <div class="match-term"><span class="num-badge">5</span> Relación 1:1</div>
-          <div>
-            <select class="match-select" id="m5" onchange="checkMatch(this,'m5','E')">
-              <option value="">— elige —</option>
-              <option value="A">Campo único que identifica cada fila de forma irrepetible</option>
-              <option value="B">Instrucción para meter datos en una tabla</option>
-              <option value="C">Campo que apunta a la PK de otra tabla</option>
-              <option value="D">Instrucción para crear la estructura de una tabla</option>
-              <option value="E">Relación donde ningún lado puede tener más de un elemento</option>
-            </select>
-            <div class="feedback" id="m5-fb" style="margin-top:6px;"></div>
-          </div>
-        </div>
-
-      </div>
-      <button class="btn-check" onclick="markDone('ex8')" style="margin-top:18px;">✦ Marcar como completado</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 9: Opción múltiple — SELECT -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex9">
-      <div class="ex-number">09</div>
-      <div class="ex-tag">🔎 SELECT</div>
-      <h2 class="ex-title">¿Qué hace este SELECT?</h2>
-      <div class="ex-context">
-        Después de insertar datos, queremos verlos. El SELECT es como el buscador: le dices a la base de datos qué quieres ver.
-      </div>
-
-      <div class="code-block">
-<span class="kw">SELECT</span> * <span class="kw">FROM</span> CANCION;
-      </div>
-
-      <p class="ex-prompt">¿Qué resultado produce esta consulta?</p>
-      <div class="options" id="ex9-opts">
-        <div class="opt" onclick="checkOpt(this,'ex9',false)"><span class="opt-letter">A</span> Muestra solo la primera canción registrada en la tabla</div>
-        <div class="opt" onclick="checkOpt(this,'ex9',true)"><span class="opt-letter">B</span> Muestra todos los registros y todas las columnas de la tabla CANCION</div>
-        <div class="opt" onclick="checkOpt(this,'ex9',false)"><span class="opt-letter">C</span> Crea una tabla nueva llamada CANCION con todos sus campos</div>
-        <div class="opt" onclick="checkOpt(this,'ex9',false)"><span class="opt-letter">D</span> Elimina todos los datos de la tabla CANCION</div>
-      </div>
-      <div class="feedback" id="ex9-fb"></div>
-      <button class="btn-reveal" id="ex9-btn" onclick="nextQuestion('ex9')">Siguiente ejercicio →</button>
-    </div>
-
-    <!-- ──────────────────────────────── -->
-    <!-- EX 10: Diseña tus tablas -->
-    <!-- ──────────────────────────────── -->
-    <div class="exercise" id="ex10">
-      <div class="ex-number">10</div>
-      <div class="ex-tag">🌟 Diseño libre</div>
-      <h2 class="ex-title">Diseña la base de datos de Lana</h2>
-      <div class="ex-context">
-        Imagina que construyes el sistema oficial de la discografía de Lana Del Rey.
-        Tienes estas entidades: <strong>ARTISTA</strong>, <strong>ALBUM</strong> y <strong>CANCION</strong>.
-      </div>
-
-      <p class="ex-prompt">Escribe en el espacio qué campos tendría cada tabla y dónde irían las Foreign Keys. No tiene que ser SQL perfecto — explícalo con tus palabras o escríbelo como puedas:</p>
-
-      <textarea class="sql-input" id="ex10-input"
-        placeholder="Ejemplo:&#10;ARTISTA: id_artista (PK), nombre, nacionalidad&#10;ALBUM: id_album (PK), titulo, año, id_artista (FK → ARTISTA)&#10;CANCION: ..."
-        rows="8"></textarea>
-
-      <button class="btn-reveal visible" id="ex10-btn" onclick="showAnswer('ex10')">✦ Ver un ejemplo de solución</button>
-      <div class="answer-reveal" id="ex10-ans">
-        <div class="label">Ejemplo de solución</div>
-        <div class="code-block" style="margin:0;">
-<span class="cmt">-- ARTISTA (tabla padre)</span><br>
-<span class="kw">CREATE</span> <span class="kw">TABLE</span> ARTISTA (<br>
-&nbsp;&nbsp;id_artista <span class="type">INTEGER</span> <span class="pk">PRIMARY KEY</span>,<br>
-&nbsp;&nbsp;nombre &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <span class="kw">NOT NULL</span>,<br>
-&nbsp;&nbsp;pais &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span><br>
-);<br><br>
-<span class="cmt">-- ALBUM (referencia a ARTISTA)</span><br>
-<span class="kw">CREATE</span> <span class="kw">TABLE</span> ALBUM (<br>
-&nbsp;&nbsp;id_album &nbsp;&nbsp;<span class="type">INTEGER</span> <span class="pk">PRIMARY KEY</span>,<br>
-&nbsp;&nbsp;titulo &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <span class="kw">NOT NULL</span>,<br>
-&nbsp;&nbsp;año &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="type">INTEGER</span>,<br>
-&nbsp;&nbsp;id_artista <span class="fk">INTEGER</span> <span class="kw">REFERENCES</span> ARTISTA(id_artista) <span class="cmt">← FK</span><br>
-);<br><br>
-<span class="cmt">-- CANCION (referencia a ALBUM)</span><br>
-<span class="kw">CREATE</span> <span class="kw">TABLE</span> CANCION (<br>
-&nbsp;&nbsp;id_cancion <span class="type">INTEGER</span> <span class="pk">PRIMARY KEY</span>,<br>
-&nbsp;&nbsp;titulo &nbsp;&nbsp;&nbsp;&nbsp;<span class="type">TEXT</span> <span class="kw">NOT NULL</span>,<br>
-&nbsp;&nbsp;duracion &nbsp;&nbsp;<span class="type">INTEGER</span>,<br>
-&nbsp;&nbsp;id_album &nbsp;&nbsp;<span class="fk">INTEGER</span> <span class="kw">REFERENCES</span> ALBUM(id_album) &nbsp;&nbsp;<span class="cmt">← FK</span><br>
-);
-        </div>
-        <p style="font-size:14px; color:var(--muted); font-style:italic; margin-top:12px;">
-          Las FKs van en ALBUM (apunta a ARTISTA) y en CANCION (apunta a ALBUM), porque siguen la regla: la llave foránea siempre va del lado del "muchos". ✦
-        </p>
-      </div>
-
-      <button class="btn-check" onclick="markDone('ex10')" style="margin-top:14px;">✦ Marcar como completado</button>
-    </div>
-
-  </div><!-- /exercises -->
-
-  <!-- Footer -->
-  <footer>
-    <div class="header-divider"><span>🌹</span></div>
-    <p class="quote">"Hoy creaste tu primera base de datos funcional."</p>
-    <p class="quote-attr">— Clase 2, Bases de Datos</p>
-    <p class="closing">✦ &nbsp; María Fernanda &nbsp; ✦</p>
-  </footer>
-
-</div><!-- /shell -->
-
-<!-- ── Floating progress tracker ── -->
-<div class="progress-wrap">
-  <div class="pw-title">Progreso</div>
-  <div class="progress-pips" id="pips"></div>
-  <div class="pw-score" id="pw-score">0 / 10</div>
+<div class="tabs">
+  <div class="tab t1 active" onclick="switchLv(1)">🟢 Nivel 1 <span class="badge">1–10</span></div>
+  <div class="tab t2" onclick="switchLv(2)">🟡 Nivel 2 <span class="badge">11–20</span></div>
+  <div class="tab t3" onclick="switchLv(3)">🔵 Nivel 3 <span class="badge">21–25</span></div>
+  <div class="tab t4" onclick="switchLv(4)">🔴 Nivel 4 <span class="badge">26–30</span></div>
 </div>
 
+<div class="main" id="root"></div>
+
+<div class="prog">
+  <span class="plbl" id="plbl">0 / 30 respondidas</span>
+  <div class="ptrack"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  <button class="btn btn-g btn-sm" onclick="openReport()">Reporte</button>
+</div>
+
+<div class="mov" id="reportModal">
+  <div class="modal">
+    <div class="mhdr"><h2>📋 Reporte de Respuestas</h2><button class="mcls" onclick="closeReport()">✕</button></div>
+    <div id="rptContent"></div>
+    <div class="mftr">
+      <button class="btn btn-g" onclick="copyReport()">📋 Copiar</button>
+      <button class="btn btn-p" onclick="window.print()">🖨️ Imprimir</button>
+      <button class="btn btn-g" onclick="closeReport()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<input id="lei" type="text" autocomplete="off">
+
 <script>
-// ─────────────────────────────────
-// STATE
-// ─────────────────────────────────
-const done = {};
-const total = 10;
+// ─────────────────────────────────────────
+// EXERCISES DATA
+// ─────────────────────────────────────────
+const EX = [
+  {id:1,lv:1,type:'text',q:'¿Qué es una entidad?\nDa 2 ejemplos.',hint:'Piensa en "objetos" del mundo real.'},
+  {id:2,lv:1,type:'text',q:'¿Qué es un atributo?\nMenciona 3 tipos de atributos.',hint:'Simple, compuesto, multivaluado, derivado...'},
+  {id:3,lv:1,type:'text',q:'¿Qué es una clave primaria (PK)?\nExplica su función y características.',hint:''},
+  {id:4,lv:1,type:'text',q:'¿Qué es una clave foránea (FK)?\nExplica cómo relaciona dos tablas.',hint:''},
+  {id:5,lv:1,type:'text',q:'¿Qué es la cardinalidad?\nDa un ejemplo simple.',hint:''},
+  {id:6,lv:1,type:'text',q:'Identifica la PK en:\nAlumno (matricula, nombre, edad)\n¿Por qué ese atributo y no otro?',hint:''},
+  {id:7,lv:1,type:'text',q:'Identifica posibles entidades en un sistema de biblioteca.',hint:'¿Qué "cosas" importantes existen ahí?'},
+  {id:8,lv:1,type:'text',q:'Identifica al menos 5 atributos para la entidad Producto.',hint:'Ejemplo: id_producto, nombre, precio...'},
+  {id:9,lv:1,type:'text',q:'¿Cuál es la diferencia entre relación 1:1 y 1:N?\nDa un ejemplo de cada una.',hint:''},
+  {id:10,lv:1,type:'text',q:'Da un ejemplo de relación N:M y explica por qué es N:M.',hint:''},
+  {id:11,lv:2,type:'text',q:'Sistema escolar:\nAlumnos, Maestros, Materias.\nAsigna 4 atributos a cada entidad.',hint:''},
+  {id:12,lv:2,type:'text',q:'Asigna al menos 5 atributos a la entidad Cliente.\nIndica cuál sería la PK.',hint:''},
+  {id:13,lv:2,type:'text',q:'¿Qué atributo usarías como PK en Empleado?\n¿Por qué? ¿Sirve el nombre? Justifica.',hint:''},
+  {id:14,lv:2,type:'text',q:'Cardinalidad entre:\nCliente — Pedido\n¿Es 1:1, 1:N o N:M? Justifica.',hint:''},
+  {id:15,lv:2,type:'text',q:'Cardinalidad entre:\nAlumno — Curso\n¿Es 1:1, 1:N o N:M? Justifica.',hint:''},
+  {id:16,lv:2,type:'text',q:'¿La relación Persona — CURP es 1:1, 1:N o N:M?\n¿Por qué?',hint:''},
+  {id:17,lv:2,type:'text',q:'¿La relación Autor — Libro es 1:1, 1:N o N:M?\n(Un libro puede tener varios autores)',hint:''},
+  {id:18,lv:2,type:'text',q:'¿Qué problemas ocurren si una tabla no tiene PK?\nMenciona al menos 2 consecuencias.',hint:''},
+  {id:19,lv:2,type:'text',q:'Identifica la FK en:\nPedido (id_pedido, id_cliente, fecha)\n¿De qué tabla viene esa FK?',hint:''},
+  {id:20,lv:2,type:'text',q:'Doctor — Paciente:\n¿Qué cardinalidad es? Justifica.\nMenciona atributos de cada entidad.',hint:''},
+  {id:21,lv:3,type:'diagram',q:'Diagrama E-R: Tienda\nEntidades: Producto, Cliente, Venta',hint:'Agrega atributos (elipses) y señala cardinalidades.'},
+  {id:22,lv:3,type:'diagram',q:'Diagrama E-R: Escuela\nEntidades: Alumno, Maestro, Materia',hint:'¿Un maestro puede impartir varias materias?'},
+  {id:23,lv:3,type:'diagram',q:'Diagrama E-R: Hospital\nEntidades: Paciente, Doctor, Cita',hint:''},
+  {id:24,lv:3,type:'diagram',q:'Dibuja el E-R:\n• Un Cliente tiene muchas Órdenes (1:N)\n• Una Orden pertenece a un solo Cliente',hint:'Las cardinalidades van marcadas en las líneas.'},
+  {id:25,lv:3,type:'diagram',q:'E-R con relación N:M:\nEstudiante — Curso\n¿Necesitas entidad intermedia?',hint:'En N:M se suele crear una entidad asociativa.'},
+  {id:26,lv:4,type:'relacional',q:'Modelo relacional 1:N:\nCliente — Pedido\nGenera las tablas con columnas, PK y FK.',hint:'La FK va en el lado "N" de la relación.'},
+  {id:27,lv:4,type:'relacional',q:'Modelo relacional N:M:\nAlumno — Curso\n¿Qué tabla intermedia necesitas? ¿Cuáles son sus claves?',hint:'La tabla puente lleva las FK de ambas entidades.'},
+  {id:28,lv:4,type:'relacional',q:'Modelo relacional 1:N:\nDoctor — Paciente\nGenera las tablas con columnas, PK y FK.',hint:''},
+  {id:29,lv:4,type:'relacional',q:'Modelo relacional:\nProducto — Venta\nTablas con PK y FK. ¿Qué tipo de relación es?',hint:''},
+  {id:30,lv:4,type:'relacional',q:'DISEÑO COMPLETO: Sistema de Cine\nEntidades: Película, Sala, Función, Cliente\n\n① Tablas con columnas\n② PK y FK de cada tabla\n③ Relaciones con cardinalidades\n④ Notas del diseño',hint:'¡El ejercicio final — demuestra todo lo aprendido!'},
+];
 
-function initPips() {
-  const container = document.getElementById('pips');
-  for (let i = 1; i <= total; i++) {
-    const pip = document.createElement('div');
-    pip.className = 'pip';
-    pip.id = 'pip' + i;
-    container.appendChild(pip);
-  }
-}
-initPips();
-
-function markDone(exId) {
-  const n = exId.replace('ex','');
-  if (!done[exId]) {
-    done[exId] = true;
-    const pip = document.getElementById('pip' + n);
-    if (pip) pip.classList.add('active');
-    updateScore();
-  }
-}
-
-function updateScore() {
-  const count = Object.keys(done).length;
-  document.getElementById('pw-score').textContent = count + ' / ' + total;
-}
-
-// ─────────────────────────────────
-// MULTIPLE CHOICE
-// ─────────────────────────────────
-const fb = {
-  ex1: {
-    ok: '✦ Perfecto. Un álbum tiene muchas canciones (el lado N), y cada canción pertenece a un solo álbum (el lado 1). Relación 1:N.',
-    no: 'Inténtalo de nuevo. Piensa: ¿puede una canción estar en dos álbumes al mismo tiempo? ¿Puede un álbum tener varias canciones?'
-  },
-  ex2: {
-    ok: '✦ Exacto — N:M. Una canción puede estar en muchas playlists, y una playlist tiene muchas canciones. Necesita tabla intermedia (PLAYLIST_CANCION).',
-    no: 'Considera: ¿puede "Summertime Sadness" estar en tu playlist Y en la de tu amiga al mismo tiempo? Sí. ¿Y puede tu playlist tener varias canciones? También sí. Eso es N:M.'
-  },
-  ex3: {
-    ok: '✦ Correcto. La FK siempre va en el lado del "muchos". Un álbum pertenece a un artista → id_artista va en ALBUM.',
-    no: 'Recuerda la regla de oro: la FK va en el lado del "muchos". Muchos álbumes pueden pertenecer a un artista. ¿Dónde van entonces?'
-  },
-  ex5: {
-    ok: '✦ Exacto. La sintaxis correcta es INSERT INTO TABLA (columnas) VALUES (...). Solo se escribe el nombre de la tabla una vez.',
-    no: 'Fíjate en la línea del INSERT. ¿Ves algo repetido que no debería estar ahí?'
-  },
-  ex9: {
-    ok: '✦ Correcto. SELECT * significa "selecciona todas las columnas". FROM CANCION indica de qué tabla. Resultado: todos los datos de la tabla CANCION.',
-    no: 'El asterisco (*) en SQL significa "todo". ¿Qué crees que devuelve SELECT * FROM una tabla?'
-  }
+const LVM = {
+  1:{icon:'🟢',color:'var(--g1)',bg:'#15803d22',title:'Nivel 1: Conceptos Básicos',desc:'Definiciones, entidades, atributos y claves.'},
+  2:{icon:'🟡',color:'var(--g2)',bg:'#92400e22',title:'Nivel 2: Identificación y Análisis',desc:'Cardinalidades, relaciones y análisis de sistemas.'},
+  3:{icon:'🔵',color:'var(--g3)',bg:'#1d4ed822',title:'Nivel 3: Diagramas E-R',desc:'Diseño de diagramas con entidades, atributos y relaciones.'},
+  4:{icon:'🔴',color:'var(--g4)',bg:'#991b1b22',title:'Nivel 4: Modelo Relacional',desc:'Tablas, columnas, PK, FK y relaciones entre tablas.'},
 };
 
-function checkOpt(el, exId, isCorrect) {
-  const opts = document.querySelectorAll('#' + exId + '-opts .opt');
-  opts.forEach(o => o.onclick = null);
+// ─────────────────────────────────────────
+// APP STATE
+// ─────────────────────────────────────────
+const TA = {};       // text answers
+const ERS = {};      // er diagram states
+const RMS = {};      // relational model states
+let drag = null;     // { exId, shapeId, offX, offY, moved }
 
-  const fbEl = document.getElementById(exId + '-fb');
-  const btnEl = document.getElementById(exId + '-btn');
-  const data  = fb[exId];
+// ─────────────────────────────────────────
+// RENDER SKELETON
+// ─────────────────────────────────────────
+function boot() {
+  const root = document.getElementById('root');
+  [1,2,3,4].forEach(lv => {
+    const m = LVM[lv];
+    const sec = document.createElement('div');
+    sec.className = 'lsec' + (lv===1 ? ' active' : '');
+    sec.id = 'lsec'+lv;
+    sec.innerHTML = `<div class="lhdr"><div class="licon" style="background:${m.bg};font-size:1.5rem;">${m.icon}</div><div><h2 style="color:${m.color}">${m.title}</h2><p>${m.desc}</p></div></div>`;
+    EX.filter(e=>e.lv===lv).forEach(ex => {
+      const card = document.createElement('div');
+      card.className = 'card l'+lv;
+      card.id = 'card'+ex.id;
+      card.innerHTML = `
+        <div class="card-hdr" onclick="toggle(${ex.id})">
+          <span class="exnum">#${ex.id}</span>
+          <div class="exq">${ex.q.replace(/\n/g,'<br>')}${ex.hint?`<em>💡 ${ex.hint}</em>`:''}</div>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body" id="body${ex.id}"></div>`;
+      sec.appendChild(card);
+    });
+    root.appendChild(sec);
+  });
+}
 
-  if (isCorrect) {
-    el.classList.add('correct');
-    el.querySelector('.opt-letter').style.background = 'var(--green)';
-    fbEl.className = 'feedback show ok';
-    fbEl.innerHTML = '✦ ' + data.ok;
-    markDone(exId);
+function toggle(id) {
+  const card = document.getElementById('card'+id);
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open', !wasOpen);
+  if (!wasOpen) buildBody(EX.find(e=>e.id===id));
+}
+
+function buildBody(ex) {
+  const body = document.getElementById('body'+ex.id);
+  if (body.dataset.built) return;
+  body.dataset.built = '1';
+  if (ex.type === 'text') {
+    body.innerHTML = `<div class="alabel">✏️ Tu respuesta</div>
+      <textarea class="ainput" placeholder="Escribe tu respuesta aquí..." oninput="saveT(${ex.id},this.value)">${TA[ex.id]||''}</textarea>`;
+  } else if (ex.type === 'diagram') {
+    body.innerHTML = `<div class="alabel">🎨 Editor de Diagrama E-R</div>${erHTML(ex.id)}`;
+    initER(ex.id);
   } else {
-    el.classList.add('wrong');
-    fbEl.className = 'feedback show err';
-    fbEl.innerHTML = '✗ ' + data.no;
-  }
-
-  if (btnEl) btnEl.classList.add('visible');
-}
-
-function nextQuestion(exId) {
-  // scroll gently to next
-  const num = parseInt(exId.replace('ex',''));
-  const next = document.getElementById('ex'+(num+1));
-  if (next) next.scrollIntoView({ behavior:'smooth', block:'center' });
-}
-
-// ─────────────────────────────────
-// TRUE / FALSE
-// ─────────────────────────────────
-const tfFeedback = {
-  tf1: { ok: 'Correcto — la PK nunca se repite. Es única por definición.', no: 'Incorrecto — la PK es única, no puede repetirse.' },
-  tf2: { ok: 'Perfecto — así es exactamente como funciona la FK.', no: 'Incorrecto — la FK sí referencia la PK de otra tabla.' },
-  tf3: { ok: 'Correcto — en N:M siempre se necesita una tabla intermedia.', no: 'Incorrecto — N:M siempre requiere tabla intermedia.' },
-  tf4: { ok: 'Correcto — CREATE TABLE crea la estructura vacía. Para insertar datos se usa INSERT INTO.', no: 'Incorrecto — CREATE TABLE crea la estructura, no inserta datos.' },
-};
-
-function checkTF(btn, id, isCorrect, group) {
-  const fbEl = document.getElementById(id + '-fb');
-  const data  = tfFeedback[id];
-  const btns  = btn.parentElement.querySelectorAll('.tf-btn');
-  btns.forEach(b => { b.onclick = null; b.style.pointerEvents = 'none'; });
-
-  if (isCorrect) {
-    btn.classList.add('sel-true');
-    fbEl.className = 'feedback show ok';
-    fbEl.innerHTML = '✦ ' + data.ok;
-  } else {
-    btn.classList.add('sel-false');
-    btn.classList.add('wrong');
-    fbEl.className = 'feedback show err';
-    fbEl.innerHTML = '✗ ' + data.no;
+    body.innerHTML = `<div class="alabel">🗃️ Diseñador de Tablas Relacionales</div>${rmHTML(ex.id)}<div class="alabel">📝 Notas adicionales</div>
+      <textarea class="ainput" placeholder="Cardinalidades, explicaciones, observaciones..." oninput="saveT(${ex.id},this.value)">${TA[ex.id]||''}</textarea>`;
+    initRM(ex.id);
   }
 }
 
-// ─────────────────────────────────
-// FILL IN THE BLANK (Ex 6)
-// ─────────────────────────────────
-function checkBlanks() {
-  const b1 = document.getElementById('b1').value.trim().toUpperCase();
-  const b2 = document.getElementById('b2').value.trim().toUpperCase();
-  const b3 = document.getElementById('b3').value.trim().toUpperCase();
+// ─────────────────────────────────────────
+// TEXT ANSWERS
+// ─────────────────────────────────────────
+function saveT(id, v) { TA[id]=v; markAns(id); prog(); }
 
-  const r1 = b1 === 'INTEGER' || b1 === 'INT';
-  const r2 = b2 === 'NOT NULL' || b2 === 'NOTNULL';
-  const r3 = b3 === 'REFERENCES';
+function markAns(id) {
+  const card = document.getElementById('card'+id);
+  if (!card) return;
+  const ex = EX.find(e=>e.id===id);
+  let ok = false;
+  if (ex.type==='text') ok = !!(TA[id]&&TA[id].trim());
+  else if (ex.type==='diagram') { const s=ERS[id]; ok=s&&s.shapes.length>0; }
+  else { const r=RMS[id]; ok=r&&r.tables.length>0; }
+  card.classList.toggle('answered', ok);
+}
 
-  applyBlank('b1', r1);
-  applyBlank('b2', r2);
-  applyBlank('b3', r3);
+function prog() {
+  let n=0;
+  EX.forEach(ex=>{
+    if (ex.type==='text') { if(TA[ex.id]&&TA[ex.id].trim()) n++; }
+    else if (ex.type==='diagram') { const s=ERS[ex.id]; if(s&&s.shapes.length>0) n++; }
+    else { const r=RMS[ex.id]; if(r&&r.tables.length>0) n++; }
+  });
+  const p = Math.round(n/EX.length*100);
+  document.getElementById('pfill').style.width=p+'%';
+  document.getElementById('plbl').textContent=n+' / '+EX.length+' respondidas';
+}
 
-  const allOk = r1 && r2 && r3;
-  const fbEl = document.getElementById('ex6-fb');
-  const ansEl = document.getElementById('ex6-ans');
+// ─────────────────────────────────────────
+// ER DIAGRAM HTML
+// ─────────────────────────────────────────
+function erHTML(id) {
+  return `<div class="dw" id="dw${id}">
+  <div class="dtb">
+    <button class="dtool on-select" id="dts${id}" onclick="erMode(${id},'select')" title="Mover figuras">↖ Mover</button>
+    <div class="dsep"></div>
+    <button class="dtool" id="dte${id}" onclick="erMode(${id},'entity')" title="Agregar entidad (rectángulo azul)">▭ Entidad</button>
+    <button class="dtool" id="dta${id}" onclick="erMode(${id},'attribute')" title="Agregar atributo (elipse verde)">⬭ Atributo</button>
+    <button class="dtool" id="dtr${id}" onclick="erMode(${id},'relation')" title="Agregar relación (rombo naranja)">◇ Relación</button>
+    <button class="dtool" id="dtl${id}" onclick="erMode(${id},'label')" title="Texto libre">T Texto</button>
+    <div class="dsep"></div>
+    <button class="dtool" id="dtc${id}" onclick="erMode(${id},'connect')" title="Conectar dos elementos con línea">— Conectar</button>
+    <div class="dsep"></div>
+    <button class="dtool dd" onclick="erDel(${id})">✕ Eliminar</button>
+    <button class="dtool dd" onclick="erClr(${id})">🗑 Limpiar</button>
+  </div>
+  <div class="ci" id="ci${id}">🔗 Click en el primer elemento → luego en el segundo para conectarlos</div>
+  <svg class="ersvg" id="ersvg${id}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="pg${id}" width="22" height="22" patternUnits="userSpaceOnUse">
+        <path d="M22 0L0 0 0 22" fill="none" stroke="#ffffff07" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#pg${id})"/>
+    <g id="erc${id}"></g>
+    <g id="ers${id}"></g>
+  </svg>
+  <div class="dhint">↖ Mover: arrastra figuras · 2× click: editar nombre · Conectar: click A → click B</div>
+</div>`;
+}
 
-  if (allOk) {
-    fbEl.className = 'feedback show ok';
-    fbEl.innerHTML = '✦ ¡Perfecto! Los tres espacios son correctos.';
-    markDone('ex6');
-  } else {
-    fbEl.className = 'feedback show err';
-    fbEl.innerHTML = '✗ Hay algo incorrecto. Pistas: el tipo de PK numérica es INTEGER, la restricción que no permite nulos es NOT NULL, y la palabra que crea la FK es REFERENCES.';
-    ansEl.classList.add('show');
+// ─────────────────────────────────────────
+// ER DIAGRAM ENGINE
+// ─────────────────────────────────────────
+function initER(exId) {
+  if (!ERS[exId]) ERS[exId] = { shapes:[], connections:[], mode:'select', sel:null, conn:null, idc:0 };
+  const svg = document.getElementById('ersvg'+exId);
+  if (!svg || svg._init) return;
+  svg._init = true;
+
+  // SVG click — handles placement & connection & selection
+  svg.addEventListener('click', function(e) {
+    const st = ERS[exId];
+    // Suppress click if we just dragged
+    if (drag && drag.moved) return;
+
+    const pos = spos(e, svg);
+
+    if (st.mode === 'connect') {
+      const hit = hitS(pos, st);
+      if (!hit) return;
+      if (!st.conn) {
+        st.conn = hit.id;
+        document.getElementById('ci'+exId).textContent = '🔗 "'+hit.label+'" seleccionado — ahora click en el destino';
+        erDraw(exId);
+      } else if (st.conn !== hit.id) {
+        const lA = prompt('Cardinalidad en el origen (ej: 1, N):', '1') || '1';
+        const lB = prompt('Cardinalidad en el destino (ej: N, M):', 'N') || 'N';
+        st.connections.push({ id:'co'+exId+(++st.idc), from:st.conn, to:hit.id, lA, lB });
+        st.conn = null;
+        document.getElementById('ci'+exId).textContent = '🔗 Click en el primer elemento → luego en el segundo para conectarlos';
+        erDraw(exId);
+        erSave(exId);
+      } else {
+        st.conn = null;
+        document.getElementById('ci'+exId).textContent = '🔗 Click en el primer elemento → luego en el segundo para conectarlos';
+        erDraw(exId);
+      }
+      return;
+    }
+
+    const placeModes = ['entity','attribute','relation','label'];
+    if (placeModes.includes(st.mode)) {
+      const hit = hitS(pos, st);
+      if (!hit) {
+        erAdd(exId, st.mode, pos.x, pos.y);
+        // Auto-open name editor for the newly created shape
+        const newShape = st.shapes[st.shapes.length-1];
+        if(newShape) setTimeout(()=>showLEI(newShape, exId, svg), 60);
+      } else {
+        st.sel = hit.id;
+        erDraw(exId);
+      }
+      return;
+    }
+
+    // select mode
+    const hit = hitS(pos, st);
+    st.sel = hit ? hit.id : null;
+    erDraw(exId);
+  });
+
+  // Mousedown: start drag in select mode
+  svg.addEventListener('mousedown', function(e) {
+    const st = ERS[exId];
+    if (st.mode !== 'select') return;
+    const pos = spos(e, svg);
+    const hit = hitS(pos, st);
+    if (hit) {
+      e.preventDefault();
+      st.sel = hit.id;
+      drag = { exId, shapeId:hit.id, offX:pos.x-hit.x, offY:pos.y-hit.y, moved:false };
+      erDraw(exId);
+    }
+  });
+
+  // Dblclick: edit label
+  svg.addEventListener('dblclick', function(e) {
+    const st = ERS[exId];
+    const pos = spos(e, svg);
+    const hit = hitS(pos, st);
+    if (hit) {
+      e.preventDefault();
+      e.stopPropagation();
+      // Commit any currently open editor before opening a new one
+      if(leiTarget) {
+        leiCommitting = true;
+        const prev = leiTarget;
+        leiTarget = null;
+        const v = lei.value.trim();
+        if(v) prev.shape.label = v;
+        lei.style.display = 'none';
+        leiCommitting = false;
+        erDraw(prev.exId);
+      }
+      // Delay so blur event from previous editor doesn't interfere
+      setTimeout(()=>showLEI(hit, exId, svg), 50);
+    }
+  });
+
+  erDraw(exId);
+}
+
+// Global mouse handlers for drag
+document.addEventListener('mousemove', function(e) {
+  if (!drag) return;
+  const svg = document.getElementById('ersvg'+drag.exId);
+  if (!svg) return;
+  const st = ERS[drag.exId];
+  const sh = st.shapes.find(s=>s.id===drag.shapeId);
+  if (!sh) return;
+  const pos = spos(e, svg);
+  const nx = pos.x - drag.offX;
+  const ny = pos.y - drag.offY;
+  if (Math.abs(nx-sh.x)>1||Math.abs(ny-sh.y)>1) drag.moved=true;
+  sh.x = Math.max(sh.w/2+4, nx);
+  sh.y = Math.max(sh.h/2+4, ny);
+  erDraw(drag.exId);
+});
+
+document.addEventListener('mouseup', function() {
+  if (drag) {
+    erSave(drag.exId);
+    const d = drag;
+    setTimeout(()=>{ if(drag===d) drag=null; }, 80);
   }
+});
+
+// Touch drag
+document.addEventListener('touchmove', function(e) {
+  if (!drag) return;
+  const t = e.touches[0];
+  const svg = document.getElementById('ersvg'+drag.exId);
+  if (!svg) return;
+  const st = ERS[drag.exId];
+  const sh = st.shapes.find(s=>s.id===drag.shapeId);
+  if (!sh) return;
+  const pos = spos(t, svg);
+  sh.x = Math.max(sh.w/2+4, pos.x-drag.offX);
+  sh.y = Math.max(sh.h/2+4, pos.y-drag.offY);
+  drag.moved = true;
+  erDraw(drag.exId);
+  e.preventDefault();
+},{passive:false});
+
+document.addEventListener('touchend', function() {
+  if (drag) { erSave(drag.exId); drag=null; }
+});
+
+function spos(e, svg) {
+  const r = svg.getBoundingClientRect();
+  return { x: e.clientX-r.left, y: e.clientY-r.top };
 }
 
-function applyBlank(id, isOk) {
-  const el = document.getElementById(id);
-  el.classList.remove('correct','wrong');
-  el.classList.add(isOk ? 'correct' : 'wrong');
-}
-
-// ─────────────────────────────────
-// MATCH (Ex 8)
-// ─────────────────────────────────
-function checkMatch(sel, id, correct) {
-  const fbEl = document.getElementById(id + '-fb');
-  if (sel.value === correct) {
-    fbEl.className = 'feedback show ok';
-    fbEl.innerHTML = '✦ Correcto';
-    sel.style.borderColor = 'var(--green)';
-    sel.style.color = 'var(--green)';
-  } else if (sel.value !== '') {
-    fbEl.className = 'feedback show err';
-    fbEl.innerHTML = '✗ No es esa. Intenta de nuevo.';
-    sel.style.borderColor = 'var(--red)';
-    sel.style.color = 'var(--red)';
+function hitS(pos, st) {
+  for (let i=st.shapes.length-1; i>=0; i--) {
+    const s=st.shapes[i];
+    if (pos.x>=s.x-s.w/2-8&&pos.x<=s.x+s.w/2+8&&pos.y>=s.y-s.h/2-8&&pos.y<=s.y+s.h/2+8) return s;
   }
+  return null;
 }
 
-// ─────────────────────────────────
-// REVEAL ANSWERS (Ex 7, 10)
-// ─────────────────────────────────
-function showAnswer(exId) {
-  document.getElementById(exId + '-ans').classList.add('show');
-  document.getElementById(exId + '-btn').style.display = 'none';
-  markDone(exId);
+function erAdd(exId, type, x, y) {
+  const st=ERS[exId];
+  const D={entity:{w:130,h:52,label:'Entidad',color:'#4a9eff'},attribute:{w:110,h:46,label:'Atributo',color:'#23d160'},relation:{w:100,h:54,label:'Relación',color:'#f5a623'},label:{w:90,h:32,label:'Texto',color:'#e2e8f0'}};
+  const d=D[type];
+  const sh={id:'s'+exId+(++st.idc),type,x,y,w:d.w,h:d.h,label:d.label,color:d.color};
+  st.shapes.push(sh);
+  st.sel=sh.id;
+  erDraw(exId); erSave(exId);
 }
+
+function erMode(exId, mode) {
+  const st=ERS[exId]; if(!st)return;
+  st.mode=mode; st.conn=null;
+  const ci=document.getElementById('ci'+exId);
+  if(ci) { ci.classList.toggle('show',mode==='connect'); }
+  // Update button classes
+  ['select','entity','attribute','relation','label','connect'].forEach(m=>{
+    const id2={'select':'dts','entity':'dte','attribute':'dta','relation':'dtr','label':'dtl','connect':'dtc'}[m]+exId;
+    const btn=document.getElementById(id2);
+    if(btn) btn.className='dtool'+(m===mode?' on-'+m:'');
+  });
+  const svg=document.getElementById('ersvg'+exId);
+  if(svg) svg.style.cursor=mode==='select'?'default':'crosshair';
+}
+
+function erDel(exId) {
+  const st=ERS[exId]; if(!st||!st.sel)return;
+  st.shapes=st.shapes.filter(s=>s.id!==st.sel);
+  st.connections=st.connections.filter(c=>c.from!==st.sel&&c.to!==st.sel);
+  st.sel=null; erDraw(exId); erSave(exId);
+}
+
+function erClr(exId) {
+  if(!confirm('¿Limpiar todo el diagrama?'))return;
+  const st=ERS[exId];
+  st.shapes=[]; st.connections=[]; st.sel=null; st.conn=null;
+  erDraw(exId); erSave(exId);
+}
+
+function erSave(exId) { markAns(exId); prog(); }
+
+function erDraw(exId) {
+  const st=ERS[exId];
+  const sg=document.getElementById('ers'+exId);
+  const cg=document.getElementById('erc'+exId);
+  if(!sg||!cg)return;
+  sg.innerHTML=''; cg.innerHTML='';
+
+  // Draw connections
+  st.connections.forEach(conn=>{
+    const A=st.shapes.find(s=>s.id===conn.from);
+    const B=st.shapes.find(s=>s.id===conn.to);
+    if(!A||!B)return;
+    const g=ns('g',{});
+
+    // Line
+    g.appendChild(ns('line',{x1:A.x,y1:A.y,x2:B.x,y2:B.y,stroke:'#9ca3af','stroke-width':'1.8'}));
+
+    // Cardinality label function
+    const cardLabel=(txt,fx,fy,col)=>{
+      const bg=ns('rect',{x:fx-12,y:fy-12,width:24,height:18,rx:'4',fill:'#0d1117',stroke:col,'stroke-width':'1.5'});
+      const t=ns('text',{x:fx,y:fy+1,'text-anchor':'middle','dominant-baseline':'middle',fill:col,'font-family':'Space Mono,monospace','font-size':'13','font-weight':'bold','pointer-events':'none'});
+      t.textContent=txt;
+      g.appendChild(bg); g.appendChild(t);
+    };
+
+    // Origin label (near A)
+    const oFrac=0.18;
+    const ox=A.x+(B.x-A.x)*oFrac, oy=A.y+(B.y-A.y)*oFrac;
+    cardLabel(conn.lA, ox, oy, '#f5a623');
+
+    // Destination label (near B)
+    const dx=B.x+(A.x-B.x)*oFrac, dy=B.y+(A.y-B.y)*oFrac;
+    cardLabel(conn.lB, dx, dy, '#4a9eff');
+
+    cg.appendChild(g);
+  });
+
+  // Draw shapes
+  st.shapes.forEach(shape=>{
+    const g=ns('g',{id:'sh'+shape.id});
+    g.style.cursor='pointer';
+    const isSel=st.sel===shape.id;
+    const isConn=st.conn===shape.id;
+    const sw=isSel||isConn?'2.8':'1.8';
+    const sc=isConn?'#e879f9':shape.color;
+    const sd=isConn?'5,3':'none';
+    const fillAlpha=isSel?'22':'00';
+
+    if(shape.type==='entity'){
+      g.appendChild(ns('rect',{x:shape.x-shape.w/2,y:shape.y-shape.h/2,width:shape.w,height:shape.h,rx:'6',fill:shape.color+fillAlpha,stroke:sc,'stroke-width':sw,'stroke-dasharray':sd}));
+    } else if(shape.type==='attribute'){
+      g.appendChild(ns('ellipse',{cx:shape.x,cy:shape.y,rx:shape.w/2,ry:shape.h/2,fill:shape.color+fillAlpha,stroke:sc,'stroke-width':sw,'stroke-dasharray':sd}));
+    } else if(shape.type==='relation'){
+      const hw=shape.w/2,hh=shape.h/2;
+      g.appendChild(ns('polygon',{points:`${shape.x},${shape.y-hh} ${shape.x+hw},${shape.y} ${shape.x},${shape.y+hh} ${shape.x-hw},${shape.y}`,fill:shape.color+fillAlpha,stroke:sc,'stroke-width':sw,'stroke-dasharray':sd}));
+    } else {
+      g.appendChild(ns('rect',{x:shape.x-shape.w/2,y:shape.y-shape.h/2,width:shape.w,height:shape.h,rx:'3',fill:'transparent',stroke:'none'}));
+    }
+
+    // Label text
+    const t=ns('text',{x:shape.x,y:shape.y+1,'text-anchor':'middle','dominant-baseline':'middle',fill:shape.type==='label'?'#e2e8f0':shape.color,'font-family':'Space Mono,monospace','font-size':'12','pointer-events':'none'});
+    t.textContent=shape.label;
+    g.appendChild(t);
+
+    // Hit area (transparent, larger)
+    g.appendChild(ns('rect',{x:shape.x-shape.w/2-8,y:shape.y-shape.h/2-8,width:shape.w+16,height:shape.h+16,fill:'transparent'}));
+
+    // Touch drag
+    g.addEventListener('touchstart', ev=>{
+      const st2=ERS[exId];
+      if(st2.mode!=='select')return;
+      const t2=ev.touches[0];
+      const svg2=document.getElementById('ersvg'+exId);
+      const pos=spos(t2,svg2);
+      st2.sel=shape.id;
+      drag={exId,shapeId:shape.id,offX:pos.x-shape.x,offY:pos.y-shape.y,moved:false};
+      erDraw(exId);
+      ev.preventDefault();
+    },{passive:false});
+
+    sg.appendChild(g);
+  });
+}
+
+function ns(tag,attrs){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  return el;
+}
+
+// Floating label editor
+let leiTarget=null;
+let leiCommitting=false;
+const lei=document.getElementById('lei');
+
+function showLEI(shape, exId, svg) {
+  // Cancel any pending commit
+  leiCommitting=false;
+  leiTarget={shape,exId};
+  const r=svg.getBoundingClientRect();
+  lei.value=shape.label;
+  lei.style.left=(r.left+shape.x-65)+'px';
+  lei.style.top=(r.top+shape.y-14)+'px';
+  lei.style.display='block';
+  // Use setTimeout to ensure the element is visible before focusing
+  setTimeout(()=>{
+    lei.focus();
+    // Select all text so user can start typing immediately
+    lei.setSelectionRange(0, lei.value.length);
+  }, 30);
+}
+
+lei.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key==='Escape'){
+    e.preventDefault();
+    e.stopPropagation();
+    commitLEI();
+  }
+});
+
+lei.addEventListener('blur', function(e){
+  // Use a longer delay to avoid committing during dblclick sequences
+  // (mousedown -> blur -> dblclick fires in quick succession)
+  setTimeout(()=>{
+    if(leiTarget && !leiCommitting) commitLEI();
+  }, 250);
+});
+
+// Close editor when clicking outside the SVG or the input itself
+document.addEventListener('mousedown', function(e){
+  if(!leiTarget) return;
+  if(e.target === lei) return;
+  // If clicking inside any ersvg, let the SVG events handle it
+  // but prevent the blur from stealing focus before dblclick resolves
+  const svgEl = e.target.closest('svg.ersvg');
+  if(svgEl){
+    // Don't preventDefault — let dblclick work normally
+    return;
+  }
+  // Clicking outside: commit immediately
+  e.preventDefault();
+  commitLEI();
+}, true);
+
+function commitLEI(){
+  if(!leiTarget||leiCommitting)return;
+  leiCommitting=true;
+  const{shape,exId}=leiTarget; leiTarget=null;
+  const v=lei.value.trim();
+  if(v)shape.label=v;
+  lei.style.display='none';
+  lei.blur();
+  leiCommitting=false;
+  erSave(exId); erDraw(exId);
+}
+
+// ─────────────────────────────────────────
+// RELATIONAL MODEL HTML
+// ─────────────────────────────────────────
+function rmHTML(id) {
+  return `<div class="rme" id="rme${id}">
+  <div class="rme-top">
+    <h4>🗃️ Diseñador de Tablas Relacionales</h4>
+    <button class="btn btn-g btn-sm" onclick="rmAddTable(${id})">＋ Nueva Tabla</button>
+  </div>
+  <div class="rme-tables" id="rmtables${id}">
+    <div class="rme-empty" id="rmeempty${id}">Haz click en "Nueva Tabla" para comenzar</div>
+  </div>
+  <div class="rme-rels" id="rmerels${id}">
+    <div class="rme-rels-title">🔗 Relaciones entre Tablas (FK)</div>
+    <div id="rmrelrows${id}"></div>
+    <div style="margin-top:6px;">
+      <button class="btn btn-g btn-sm" onclick="rmAddRel(${id})">＋ Agregar Relación</button>
+    </div>
+  </div>
+</div>`;
+}
+
+// ─────────────────────────────────────────
+// RELATIONAL MODEL ENGINE
+// ─────────────────────────────────────────
+function initRM(exId) {
+  if(!RMS[exId]) RMS[exId]={tables:[],relations:[],idc:0};
+  rmRender(exId);
+}
+
+function rmAddTable(exId) {
+  const st=RMS[exId];
+  const t={id:'t'+exId+(++st.idc),name:'Tabla'+(st.tables.length+1),columns:[
+    {id:'c'+exId+(++st.idc),name:'id',type:'INT',pk:true,fk:false}
+  ]};
+  st.tables.push(t);
+  rmRender(exId); rmSave(exId);
+}
+
+function rmDelTable(exId,tId) {
+  const st=RMS[exId];
+  st.tables=st.tables.filter(t=>t.id!==tId);
+  st.relations=st.relations.filter(r=>r.fromT!==tId&&r.toT!==tId);
+  rmRender(exId); rmSave(exId);
+}
+
+function rmAddCol(exId,tId) {
+  const st=RMS[exId];
+  const t=st.tables.find(t=>t.id===tId);
+  if(!t)return;
+  t.columns.push({id:'c'+exId+(++st.idc),name:'columna',type:'VARCHAR',pk:false,fk:false});
+  rmRender(exId); rmSave(exId);
+}
+
+function rmDelCol(exId,tId,cId) {
+  const st=RMS[exId];
+  const t=st.tables.find(t=>t.id===tId);
+  if(t) t.columns=t.columns.filter(c=>c.id!==cId);
+  rmRender(exId); rmSave(exId);
+}
+
+function rmToggle(exId,tId,cId,flag) {
+  const st=RMS[exId];
+  const t=st.tables.find(t=>t.id===tId);
+  if(!t)return;
+  const c=t.columns.find(c=>c.id===cId);
+  if(!c)return;
+  c[flag]=!c[flag];
+  rmRender(exId); rmSave(exId);
+}
+
+function rmAddRel(exId) {
+  const st=RMS[exId];
+  if(st.tables.length<2){alert('Necesitas al menos 2 tablas.');return;}
+  st.relations.push({id:'r'+exId+(++st.idc),fromT:st.tables[0].id,fromC:st.tables[0].columns[0]?.id||'',toT:st.tables[1].id,toC:st.tables[1].columns[0]?.id||'',card:'1:N'});
+  rmRender(exId); rmSave(exId);
+}
+
+function rmDelRel(exId,rId) {
+  const st=RMS[exId];
+  st.relations=st.relations.filter(r=>r.id!==rId);
+  rmRender(exId); rmSave(exId);
+}
+
+function rmSave(exId){ markAns(exId); prog(); }
+
+function rmRender(exId) {
+  const st=RMS[exId]; if(!st)return;
+  const wrap=document.getElementById('rmtables'+exId);
+  if(!wrap)return;
+
+  // Remove old table cards
+  Array.from(wrap.querySelectorAll('.rm-table')).forEach(el=>el.remove());
+
+  // Empty hint
+  const emp=document.getElementById('rmeempty'+exId);
+  if(emp) emp.style.display=st.tables.length>0?'none':'flex';
+
+  st.tables.forEach(table=>{
+    const div=document.createElement('div');
+    div.className='rm-table';
+
+    // Header
+    const hd=document.createElement('div');
+    hd.className='rm-thead';
+    const ni=document.createElement('input');
+    ni.className='rm-tname'; ni.value=table.name; ni.placeholder='NombreTabla';
+    ni.oninput=()=>{table.name=ni.value; rmSave(exId); rmRelRows(exId);};
+    const db=document.createElement('button');
+    db.className='rm-tdel'; db.textContent='✕'; db.title='Eliminar tabla';
+    db.onclick=()=>rmDelTable(exId,table.id);
+    hd.appendChild(ni); hd.appendChild(db);
+    div.appendChild(hd);
+
+    // Column header
+    const ch=document.createElement('div');
+    ch.className='rm-chdr';
+    ch.innerHTML='<span style="flex:1">COLUMNA</span><span style="width:66px">TIPO</span><span style="width:56px;text-align:center">PK FK</span>';
+    div.appendChild(ch);
+
+    // Columns
+    const colsDiv=document.createElement('div');
+    colsDiv.className='rm-cols';
+
+    table.columns.forEach(col=>{
+      const row=document.createElement('div');
+      row.className='rm-crow';
+
+      const flags=document.createElement('div');
+      flags.className='flags';
+      const pkb=document.createElement('button');
+      pkb.className='fb'+(col.pk?' pk':''); pkb.textContent='PK'; pkb.title='Clave Primaria';
+      pkb.onclick=()=>rmToggle(exId,table.id,col.id,'pk');
+      const fkb=document.createElement('button');
+      fkb.className='fb'+(col.fk?' fk':''); fkb.textContent='FK'; fkb.title='Clave Foránea';
+      fkb.onclick=()=>rmToggle(exId,table.id,col.id,'fk');
+      flags.appendChild(pkb); flags.appendChild(fkb);
+
+      const cn=document.createElement('input');
+      cn.className='col-n'; cn.value=col.name; cn.placeholder='nombre';
+      cn.oninput=()=>{col.name=cn.value; rmSave(exId); rmRelRows(exId);};
+
+      const ct=document.createElement('select');
+      ct.className='col-t';
+      ['INT','VARCHAR','DATE','DECIMAL','BOOLEAN','TEXT','FLOAT','CHAR'].forEach(tp=>{
+        const op=document.createElement('option');
+        op.value=tp; op.textContent=tp;
+        if(col.type===tp)op.selected=true;
+        ct.appendChild(op);
+      });
+      ct.onchange=()=>{col.type=ct.value; rmSave(exId);};
+
+      const cd=document.createElement('button');
+      cd.className='col-d'; cd.textContent='✕'; cd.title='Eliminar';
+      cd.onclick=()=>rmDelCol(exId,table.id,col.id);
+
+      row.appendChild(flags); row.appendChild(cn); row.appendChild(ct); row.appendChild(cd);
+      colsDiv.appendChild(row);
+    });
+
+    div.appendChild(colsDiv);
+    const acb=document.createElement('button');
+    acb.className='rm-addcol'; acb.innerHTML='＋ Agregar columna';
+    acb.onclick=()=>rmAddCol(exId,table.id);
+    div.appendChild(acb);
+    wrap.appendChild(div);
+  });
+
+  rmRelRows(exId);
+}
+
+function rmRelRows(exId) {
+  const st=RMS[exId];
+  const wrap=document.getElementById('rmrelrows'+exId);
+  if(!wrap)return;
+  wrap.innerHTML='';
+
+  if(st.relations.length===0){
+    wrap.innerHTML='<div style="font-size:.77rem;color:var(--muted);margin-bottom:8px;">Sin relaciones. Agrega tablas y luego defíne sus FK.</div>';
+    return;
+  }
+
+  st.relations.forEach(rel=>{
+    const fT=st.tables.find(t=>t.id===rel.fromT);
+    const tT=st.tables.find(t=>t.id===rel.toT);
+    const row=document.createElement('div');
+    row.className='rel-row';
+
+    const fts=mkSel(st.tables.map(t=>({v:t.id,l:t.name})),rel.fromT,v=>{
+      rel.fromT=v;
+      const tt=st.tables.find(t=>t.id===v);
+      rel.fromC=tt?.columns[0]?.id||'';
+      rmRelRows(exId); rmSave(exId);
+    });
+    const fcs=mkSel((fT?.columns||[]).map(c=>({v:c.id,l:(c.pk?'🔑 ':c.fk?'🔗 ':'')+c.name})),rel.fromC,v=>{rel.fromC=v;rmSave(exId);});
+    const arr=document.createElement('span'); arr.className='rarrow'; arr.textContent='→';
+    const tts=mkSel(st.tables.map(t=>({v:t.id,l:t.name})),rel.toT,v=>{
+      rel.toT=v;
+      const tt=st.tables.find(t=>t.id===v);
+      rel.toC=tt?.columns[0]?.id||'';
+      rmRelRows(exId); rmSave(exId);
+    });
+    const tcs=mkSel((tT?.columns||[]).map(c=>({v:c.id,l:(c.pk?'🔑 ':c.fk?'🔗 ':'')+c.name})),rel.toC,v=>{rel.toC=v;rmSave(exId);});
+
+    const cs=mkSel(['1:1','1:N','N:1','N:M'].map(c=>({v:c,l:c})),rel.card,v=>{rel.card=v;rmSave(exId);});
+    cs.style.fontWeight='bold'; cs.style.color='var(--g2)';
+    const dr=document.createElement('button');
+    dr.className='btn btn-g btn-sm'; dr.textContent='✕';
+    dr.onclick=()=>rmDelRel(exId,rel.id);
+
+    row.appendChild(fts); row.appendChild(fcs); row.appendChild(arr);
+    row.appendChild(tts); row.appendChild(tcs); row.appendChild(cs); row.appendChild(dr);
+    wrap.appendChild(row);
+  });
+}
+
+function mkSel(opts,selVal,onChange){
+  const sel=document.createElement('select');
+  sel.className='rsel';
+  if(!opts.length){const o=document.createElement('option');o.textContent='—';sel.appendChild(o);}
+  opts.forEach(op=>{
+    const o=document.createElement('option');
+    o.value=op.v; o.textContent=op.l;
+    if(op.v===selVal)o.selected=true;
+    sel.appendChild(o);
+  });
+  sel.onchange=()=>onChange(sel.value);
+  return sel;
+}
+
+// ─────────────────────────────────────────
+// NAVIGATION
+// ─────────────────────────────────────────
+function switchLv(lv) {
+  document.querySelectorAll('.lsec').forEach(s=>s.classList.remove('active'));
+  document.getElementById('lsec'+lv).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i+1===lv));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ─────────────────────────────────────────
+// REPORT
+// ─────────────────────────────────────────
+function openReport(){
+  const c=document.getElementById('rptContent'); c.innerHTML='';
+  [1,2,3,4].forEach(lv=>{
+    const m=LVM[lv];
+    const badge=document.createElement('div');
+    badge.className='rlb';
+    badge.style.cssText=`background:${m.bg};color:${m.color};`;
+    badge.textContent=m.icon+' '+m.title;
+    c.appendChild(badge);
+    EX.filter(e=>e.lv===lv).forEach(ex=>{
+      const item=document.createElement('div'); item.className='ri';
+      const q=document.createElement('div'); q.className='riq';
+      q.textContent='#'+ex.id+' — '+ex.q.replace(/\n/g,' ');
+      const a=document.createElement('div'); a.className='ria';
+      let txt='';
+      if(ex.type==='text'){txt=TA[ex.id]||'';}
+      else if(ex.type==='diagram'){
+        const st=ERS[ex.id];
+        if(st&&st.shapes.length>0){
+          txt='[Diagrama E-R]\n';
+          const ent=st.shapes.filter(s=>s.type==='entity').map(s=>s.label);
+          const rel=st.shapes.filter(s=>s.type==='relation').map(s=>s.label);
+          const att=st.shapes.filter(s=>s.type==='attribute').map(s=>s.label);
+          if(ent.length)txt+='Entidades: '+ent.join(', ')+'\n';
+          if(rel.length)txt+='Relaciones: '+rel.join(', ')+'\n';
+          if(att.length)txt+='Atributos: '+att.join(', ')+'\n';
+          st.connections.forEach(cn=>{
+            const fa=st.shapes.find(s=>s.id===cn.from);
+            const ta=st.shapes.find(s=>s.id===cn.to);
+            if(fa&&ta)txt+='  '+fa.label+' ['+cn.lA+'] — ['+cn.lB+'] '+ta.label+'\n';
+          });
+        }
+      } else {
+        const st=RMS[ex.id];
+        if(st&&st.tables.length>0){
+          txt='[Modelo Relacional]\n';
+          st.tables.forEach(t=>{
+            txt+='\n'+t.name+' (\n';
+            t.columns.forEach(col=>{
+              const flag=col.pk?'PK ':col.fk?'FK ':'   ';
+              txt+='  '+flag+col.name+' '+col.type+'\n';
+            });
+            txt+=')\n';
+          });
+          if(st.relations.length>0){
+            txt+='\nRelaciones FK:\n';
+            st.relations.forEach(r=>{
+              const fT=st.tables.find(t=>t.id===r.fromT);
+              const tT=st.tables.find(t=>t.id===r.toT);
+              const fC=fT?.columns.find(c=>c.id===r.fromC);
+              const tC=tT?.columns.find(c=>c.id===r.toC);
+              txt+='  '+(fT?.name||'?')+'.'+(fC?.name||'?')+' → '+(tT?.name||'?')+'.'+(tC?.name||'?')+' ['+r.card+']\n';
+            });
+          }
+        }
+        const nota=TA[ex.id];
+        if(nota&&nota.trim())txt+='\nNotas:\n'+nota;
+      }
+      if(!txt.trim()){a.classList.add('empty');a.textContent='— Sin respuesta —';}
+      else a.textContent=txt;
+      item.appendChild(q); item.appendChild(a);
+      c.appendChild(item);
+    });
+  });
+  document.getElementById('reportModal').classList.add('open');
+}
+function closeReport(){document.getElementById('reportModal').classList.remove('open');}
+document.getElementById('reportModal').addEventListener('click',function(e){if(e.target===this)closeReport();});
+
+function copyReport(){
+  let txt='REPORTE — MODELO ENTIDAD-RELACIÓN\n'+'='.repeat(48)+'\n\n';
+  [1,2,3,4].forEach(lv=>{
+    const m=LVM[lv];
+    txt+=m.icon+' '+m.title.toUpperCase()+'\n'+'-'.repeat(40)+'\n';
+    EX.filter(e=>e.lv===lv).forEach(ex=>{
+      txt+='\n#'+ex.id+' '+ex.q.replace(/\n/g,' ')+'\n';
+      if(ex.type==='text') txt+=(TA[ex.id]||'[Sin respuesta]')+'\n';
+      else if(ex.type==='diagram'){const s=ERS[ex.id];txt+=s&&s.shapes.length>0?'[Diagrama: '+s.shapes.length+' elementos]':'[Sin diagrama]';}
+      else{const r=RMS[ex.id];txt+=r&&r.tables.length>0?'['+r.tables.length+' tabla(s) definida(s)]':'[Sin tablas]';}
+      txt+='\n';
+    });
+    txt+='\n';
+  });
+  navigator.clipboard.writeText(txt).then(()=>alert('¡Reporte copiado al portapapeles!'));
+}
+
+// ─────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────
+boot();
+prog();
 </script>
-
 </body>
 </html>
